@@ -1,0 +1,9 @@
+# Consignes pour mettre à jour ce site
+
+Site statique du comité de soutien à Raphaël Glucksmann (3e circonscription de l'Ain), publié par GitHub Pages à l'adresse https://glucksmann-ain.github.io depuis la branche `main`.
+
+- Ne pas modifier `index.html` ni `programme.html` à la main : ils sont générés.
+- Modifier les sources dans `sources/` : `data.py` (propositions), `dossiers.py` (décryptages locaux), `build_site.py` (accueil : agenda, liens, contact), `build_programme.py` (mise en page du programme).
+- Reconstruire : `cd sources && python3 build_programme.py && python3 build_site.py`.
+- Vérifier les pages (aucune erreur JavaScript, recherche et filtres du programme), puis committer et pousser sur `main`. La mise en ligne suit en une à deux minutes.
+- Tout texte en français, chiffres sourcés et datés avec un lien, propos positif (pas de texte construit contre d'autres responsables politiques). Jamais l'adresse personnelle d'Aurélien.

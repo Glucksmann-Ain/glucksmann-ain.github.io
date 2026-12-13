@@ -1,0 +1,139 @@
+"""One-page site of the 3e circo support committee, in Martin's charter. Self-contained except fonts (jsDelivr)."""
+import base64
+from pathlib import Path
+
+N = 49
+logo_b64 = base64.b64encode((Path(__file__).resolve().parent / "logo.png").read_bytes()).decode()
+
+WHATSAPP = "https://chat.whatsapp.com/IkdJdXM7Jdf91Dgv9JWmrN"
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc374iOubsHNgPhMQX2XmluijjEIUxfXKpvU74M4sL_fJiR-g/viewform"
+OFFICIEL = "https://glucks2027.fr"
+LISTES = "https://www.service-public.fr/particuliers/vosdroits/R16396"
+SITUATION = "https://www.service-public.fr/particuliers/vosdroits/services-en-ligne-et-formulaires/ISE"
+PROCURATION = "https://www.maprocuration.gouv.fr"
+
+EVENTS = [
+    ("Sam.", "19", "déc.", "Tractage au marché de Gex", "11h · Marché de Gex"),
+    ("Mer.", "13", "janv.", "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?", "19h30 · Valserhône · adresse sur demande"),
+    ("Jeu.", "14", "janv.", "Réunion de campagne", "19h · Salle Jean Monnet, Saint-Genis-Pouilly · militants et sympathisants · buffet canadien"),
+    ("Dim.", "31", "janv.", "Grand meeting populaire à Toulouse", "Covoiturage possible depuis l’Ain : signalez-vous sur le groupe WhatsApp"),
+]
+
+events_html = "\n".join(f"""      <li class="ev">
+        <div class="date"><span class="d">{d}</span><span class="n">{n}</span><span class="m">{m}</span></div>
+        <div class="what"><p class="t">{t}</p><p class="s">{s}</p></div>
+      </li>""" for d, n, m, t, s in EVENTS)
+
+html = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucksmann 2027 · Comité de soutien de la 3e circonscription de l’Ain</title>
+<meta name="claude:search" content="Page d’accueil du comité de soutien à Raphaël Glucksmann pour la présidentielle 2027 dans la 3e circonscription de l’Ain. On y rejoint le groupe WhatsApp, on s’inscrit pour s’engager, on consulte l’agenda des actions et les liens pour voter. Mise en page bleu nuit et magenta, façon page de liens de campagne.">
+<meta name="description" content="Comité de soutien local à Raphaël Glucksmann dans la 3e circonscription de l’Ain : rejoindre le groupe, s’engager, les prochains rendez-vous.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/700.css">
+<style>
+  :root {{ --bleu: #283583; --bleu-fonce: #1d2766; --mag: #E6007E; --fond: #eef0f8; --texte: #1c2040; }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  body {{ font-family: 'Open Sans', system-ui, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.45; }}
+  .cond {{ font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: .3px; }}
+  .wrap {{ max-width: 560px; margin: 0 auto; padding: 0 18px; }}
+  header {{ background: var(--bleu); color: #fff; padding: 28px 0 30px; }}
+  header .top {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; }}
+  .box {{ display: inline-block; padding: 2px 9px 1px; line-height: 1.2; }}
+  .w {{ background: #fff; color: var(--bleu); }}
+  .m {{ background: var(--mag); color: #fff; }}
+  .kicker {{ font-size: 15px; }}
+  .logo {{ width: 128px; height: auto; display: block; }}
+  h1 {{ font-size: clamp(40px, 11vw, 58px); line-height: 1.0; margin-top: 14px; }}
+  h1 .pk {{ color: var(--mag); display: block; }}
+  .tags {{ margin-top: 12px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px; }}
+  .intro {{ margin-top: 16px; font-size: 15px; opacity: .95; }}
+  main {{ padding: 22px 0 8px; }}
+  .links {{ display: grid; gap: 12px; }}
+  .btn {{ display: flex; align-items: center; gap: 14px; text-decoration: none; background: #fff; color: var(--texte);
+          border-radius: 10px; padding: 15px 16px; box-shadow: 0 1px 2px rgba(20,25,70,.12); border-left: 6px solid var(--bleu); }}
+  .btn:hover, .btn:focus-visible {{ transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20,25,70,.16); outline: none; }}
+  .btn.main {{ background: var(--mag); color: #fff; border-left-color: var(--bleu-fonce); }}
+  .btn .lbl {{ font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; font-size: 21px; line-height: 1.1; display: block; }}
+  .btn .sub {{ font-size: 13.5px; display: block; margin-top: 3px; opacity: .85; }}
+  .btn .arr {{ margin-left: auto; font-size: 22px; font-weight: 700; }}
+  h2 {{ font-size: 22px; margin: 30px 0 12px; }}
+  h2 .box {{ font-size: 22px; }}
+  .agenda {{ list-style: none; display: grid; gap: 10px; }}
+  .ev {{ display: flex; gap: 14px; background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(20,25,70,.12); }}
+  .date {{ flex: 0 0 58px; background: var(--bleu); color: #fff; border-radius: 8px; text-align: center; padding: 6px 0 7px; display: flex; flex-direction: column; }}
+  .date .d, .date .m {{ font-size: 12px; font-weight: 600; text-transform: uppercase; }}
+  .date .n {{ font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; font-size: 28px; line-height: 1.05; }}
+  .what .t {{ font-weight: 700; font-size: 15.5px; }}
+  .what .s {{ font-size: 13.5px; margin-top: 3px; color: #474c70; }}
+  .vote {{ display: grid; gap: 10px; }}
+  .vote .btn {{ border-left-color: var(--mag); }}
+  .vote .lbl {{ font-size: 18px; }}
+  .contact {{ margin-top: 30px; background: var(--bleu); color: #fff; border-radius: 10px; padding: 18px; text-align: center; }}
+  .contact .cond {{ font-size: 18px; }}
+  .contact a {{ color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; display: inline-block; margin-top: 6px; }}
+  footer {{ padding: 22px 0 34px; font-size: 12.5px; color: #555b80; text-align: center; }}
+  footer a {{ color: var(--bleu); }}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="cond kicker"><span class="box w">Comité de soutien</span></div>
+      <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
+    </div>
+    <h1 class="cond">Rejoindre<span class="pk">la campagne</span></h1>
+    <div class="cond tags"><span class="box m">3ème circonscription</span><span class="box w">de l’Ain</span></div>
+    <p class="intro">Pays de Gex et Pays bellegardien : militants et sympathisants, encartés ou non, on se mobilise ensemble pour Raphaël Glucksmann.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="links">
+    <a class="btn main" href="{WHATSAPP}" target="_blank" rel="noopener">
+      <span><span class="lbl">Rejoindre le groupe WhatsApp</span><span class="sub">Les rendez-vous et les nouvelles du comité de soutien</span></span><span class="arr">→</span>
+    </a>
+    <a class="btn" href="{FORM}" target="_blank" rel="noopener">
+      <span><span class="lbl">Je veux m’engager</span><span class="sub">Tracter, boîter, coller, accueillir un Au coin du feu : dites-nous comment aider</span></span><span class="arr">→</span>
+    </a>
+    <a class="btn" href="programme.html">
+      <span><span class="lbl">Le programme en {N} propositions</span><span class="sub">Pouvoir d’achat, transports, énergie, Europe… avec recherche par thème</span></span><span class="arr">→</span>
+    </a>
+    <a class="btn" href="{OFFICIEL}" target="_blank" rel="noopener">
+      <span><span class="lbl">Le site officiel de la campagne</span><span class="sub">glucks2027.fr : actualités et dons</span></span><span class="arr">→</span>
+    </a>
+  </div>
+
+  <h2 class="cond"><span class="box m">Prochains rendez-vous</span></h2>
+  <ul class="agenda">
+{events_html}
+  </ul>
+
+  <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
+  <div class="vote">
+    <a class="btn" href="{SITUATION}" target="_blank" rel="noopener"><span><span class="lbl">Vérifier mon inscription</span><span class="sub">Sur service-public.fr</span></span><span class="arr">→</span></a>
+    <a class="btn" href="{LISTES}" target="_blank" rel="noopener"><span><span class="lbl">M’inscrire sur les listes électorales</span><span class="sub">Démarche en ligne sur service-public.fr</span></span><span class="arr">→</span></a>
+    <a class="btn" href="{PROCURATION}" target="_blank" rel="noopener"><span><span class="lbl">Faire une procuration</span><span class="sub">Absent le jour du vote ? Sur maprocuration.gouv.fr</span></span><span class="arr">→</span></a>
+  </div>
+
+  <div class="contact">
+    <p class="cond">Une question ? Contactez-nous</p>
+    <a href="tel:+33652615746">06 52 61 57 46</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+</footer>
+</body>
+</html>
+"""
+out = (Path(__file__).resolve().parent.parent / "index.html")
+out.write_text(html, encoding="utf-8")
+print(out, len(html))
