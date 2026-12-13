@@ -14,7 +14,8 @@ PARIS = ZoneInfo("Europe/Paris")
 JOURS = ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."]
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 # Lien du formulaire d'inscription ; {id} est remplacé par l'identifiant du rendez-vous. None = pas de bouton.
-INSCRIPTION = None
+INSCRIPTION = "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_8GqlzMnl5WjwIMIxzHIUNwxtA/viewform?usp=pp_url&entry.1520978998={id}"
+MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
 def evenements():
@@ -110,7 +111,7 @@ def liste_html():
                    f'<a class="act" href="agenda/{e["id"]}.ics">iPhone, Outlook</a>',
                    f'<a class="act" href="{e_(google(e))}" target="_blank" rel="noopener">Google</a>']
         if INSCRIPTION and e.get("inscription"):
-            actions.insert(0, f'<a class="act ins" href="{e_(INSCRIPTION.format(id=urllib.parse.quote(e["titre"])))}" target="_blank" rel="noopener">Je m’inscris</a>')
+            actions.insert(0, f'<a class="act ins" href="{e_(INSCRIPTION.format(id=urllib.parse.quote(f"{e['titre']} ({d.day} {MOIS_LONGS[d.month - 1]})")))}" target="_blank" rel="noopener">Je m’inscris</a>')
         items.append(f"""      <li class="ev" data-fin="{_fin_paris(e).isoformat()}">
         <div class="date"><span class="d">{JOURS[d.weekday()]}</span><span class="n">{d.day}</span><span class="m">{MOIS[d.month - 1]}</span></div>
         <div class="what"><p class="t">{e_(e['titre'])}</p><p class="s">{e_(e['detail'])}</p>
