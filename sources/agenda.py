@@ -16,6 +16,14 @@ EVENEMENTS = [
         "inscription": True,
     },
     {
+        "id": "2027-01-07-meeting-annemasse",
+        "titre": "Meeting de campagne à Annemasse",
+        "debut": "2027-01-07T19:00", "fin": "2027-01-07T21:00",
+        "lieu": "Espace Martin Luther King, rue du Docteur Francis Baud, 74100 Annemasse",
+        "detail": "19h · Espace Martin Luther King, Annemasse · avec Pierre Jouvet et Fanny Lacroix · covoiturage possible depuis l’Ain, à préciser à l’inscription",
+        "inscription": True,
+    },
+    {
         "id": "2027-01-13-au-coin-du-feu-ia",
         "titre": "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?",
         "debut": "2027-01-13T19:30", "fin": "2027-01-13T22:00",

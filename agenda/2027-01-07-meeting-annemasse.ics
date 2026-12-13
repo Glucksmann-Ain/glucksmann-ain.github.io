@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Meeting de campagne à Annemasse
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2027-01-07-meeting-annemasse@glucksmann-ain.github.io
+DTSTAMP:20261213T152429Z
+DTSTART:20270107T180000Z
+DTEND:20270107T200000Z
+SUMMARY:Meeting de campagne à Annemasse
+LOCATION:Espace Martin Luther King\, rue du Docteur Francis Baud\, 74100 An
+ nemasse
+DESCRIPTION:19h · Espace Martin Luther King\, Annemasse · avec Pierre Jou
+ vet et Fanny Lacroix · covoiturage possible depuis l’Ain\, à préciser
+  à l’inscription\nComité de soutien Glucksmann 2027 – 3e circonscrip
+ tion de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR
