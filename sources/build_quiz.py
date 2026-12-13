@@ -45,7 +45,9 @@ ICONES = {
 
 def build(sortie: Path):
     data = {
-        "themes": {k: {"figure": f, "role": r, "theme": t, "icone": i} for k, (f, r, t, i) in Q.THEMES.items()},
+        "themes": {k: {"theme": t, "icone": i,
+                       "presentateurs": [{"figure": f, "role": r}] + [{"figure": a, "role": b} for a, b in getattr(Q, "RENFORTS", {}).get(k, [])]}
+                   for k, (f, r, t, i) in Q.THEMES.items()},
         "questions": [{"id": hashlib.sha1(q.encode()).hexdigest()[:6], "t": t, "q": q, "r": r, "e": e, "s": s[0], "u": s[1]} for t, q, r, e, s in Q.QUESTIONS],
         "signalement": "33652615746",
         "grades": Q.GRADES,
@@ -53,10 +55,11 @@ def build(sortie: Path):
     }
     for x in data["questions"]:
         assert x["t"] in data["themes"] and len(x["r"]) == 4
+        x["p"] = int(x["id"], 16) % len(data["themes"][x["t"]]["presentateurs"])
     n = len(data["questions"])
     figures = "".join(
         f'<li><span class="med">{"<svg viewBox=%s0 0 24 24%s>" % (chr(34), chr(34)) + ICONES[i] + "</svg>"}</span>'
-        f'<span><b>{f}</b><small>{t}</small></span></li>'
+        f'<span><b>{t}</b></span></li>'
         for f, r, t, i in Q.THEMES.values())
 
     page = f"""<!DOCTYPE html>
@@ -134,7 +137,7 @@ body {{ font: 17px/1.5 'Libre Franklin', Arial, sans-serif; color: var(--encre);
   <p class="record tape" id="record"></p>
   <p class="record tape">{n} questions, et de nouvelles chaque semaine</p>
   <div class="etatmajor">
-    <h2 class="titre">L’état-major qui vous interroge</h2>
+    <h2 class="titre">Les thèmes de la bataille</h2>
     <ul>{figures}</ul>
   </div>
 </section>
@@ -269,10 +272,10 @@ function demarrer() {{
   poser();
 }}
 function poser() {{
-  const q = D.questions[S.ordre[S.i]], t = D.themes[q.t];
+  const q = D.questions[S.ordre[S.i]], t = D.themes[q.t], pr = t.presentateurs[q.p];
   hud();
   $('num').textContent = 'Question ' + (S.i + 1) + ' sur ' + D.questions.length;
-  $('fig').innerHTML = '<span class="med">' + icone(t.icone) + '</span><span><b>' + esc(t.figure) + '</b><small>' + esc(t.role) + '</small><span class="tape">vous interroge sur : ' + esc(t.theme) + '</span></span>';
+  $('fig').innerHTML = '<span class="med">' + icone(t.icone) + '</span><span><b>' + esc(pr.figure) + '</b><small>' + esc(pr.role) + '</small><span class="tape">vous interroge sur : ' + esc(t.theme) + '</span></span>';
   $('question').textContent = q.q;
   const choix = melange(q.r.map((txt, k) => ({{ txt, juste: k === 0 }})));
   $('reps').innerHTML = choix.map((c, k) => '<button class="rep" data-k="' + k + '">' + esc(c.txt) + '</button>').join('');

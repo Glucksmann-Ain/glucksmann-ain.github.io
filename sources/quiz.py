@@ -26,6 +26,16 @@ THEMES = {
     "sante": ("Lamia El Aaraje", "Porte-parole de la campagne", "Santé", "coeur"),
 }
 
+# Membres de l'état-major qui posent aussi des questions pendant la partie.
+# Personne n'est nommé sur la page d'accueil du quiz : seuls les thèmes y figurent.
+# Chaque question d'un thème est attribuée une fois pour toutes (selon sa réf.) à l'un des présentateurs du thème.
+RENFORTS = {
+    "international": [("Chloé Ridel", "Membre de l'état-major de campagne")],
+    "laicite": [("Karim Bouamrane", "Membre de l'état-major de campagne")],
+    "territoires": [("Florence Blatrix Contat", "Membre de l'état-major de campagne")],
+    "sante": [("Aurélien Rousseau", "Membre de l'état-major de campagne")],
+}
+
 QUESTIONS = [
     # ── International, Europe et défense ─────────────────────────────
     ("international", "Que propose Raphaël Glucksmann à nos partenaires européens dès les premiers jours de son mandat ?",
