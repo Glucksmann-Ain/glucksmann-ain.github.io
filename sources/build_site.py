@@ -12,6 +12,15 @@ LISTES = "https://www.service-public.fr/particuliers/vosdroits/R16396"
 SITUATION = "https://www.service-public.fr/particuliers/vosdroits/services-en-ligne-et-formulaires/ISE"
 PROCURATION = "https://www.maprocuration.gouv.fr"
 
+import importlib.util as _ilu, sys as _sys, html as _html
+_spec = _ilu.spec_from_file_location("build_carnet", Path(__file__).resolve().parent / "build_carnet.py")
+_bc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bc)
+_derniers = _bc.billets("--brouillons" in _sys.argv)
+CARNET_BTN = "" if not _derniers else f"""
+    <a class="btn" href="carnet.html#{_derniers[0]['slug']}">
+      <span><span class="lbl">Carnet de campagne</span><span class="sub">Dernier billet : {_html.escape(_derniers[0]['titre'])}, par {_html.escape(_derniers[0]['auteur'])}</span></span><span class="arr">→</span>
+    </a>"""
+
 EVENTS = [
     ("Sam.", "19", "déc.", "Tractage au marché de Gex", "11h · Marché de Gex"),
     ("Mer.", "13", "janv.", "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?", "19h30 · Valserhône · adresse sur demande"),
@@ -104,7 +113,7 @@ html = f"""<!DOCTYPE html>
     </a>
     <a class="btn" href="programme.html">
       <span><span class="lbl">Le programme en {N} propositions</span><span class="sub">Pouvoir d’achat, transports, énergie, Europe… avec recherche par thème</span></span><span class="arr">→</span>
-    </a>
+    </a>{CARNET_BTN}
     <a class="btn" href="{OFFICIEL}" target="_blank" rel="noopener">
       <span><span class="lbl">Le site officiel de la campagne</span><span class="sub">glucks2027.fr : actualités et dons</span></span><span class="arr">→</span>
     </a>
