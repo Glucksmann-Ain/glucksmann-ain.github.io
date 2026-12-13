@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Grand meeting populaire à Toulouse
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
+DTSTAMP:20261213T135901Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Grand meeting populaire à Toulouse
+LOCATION:Toulouse
+DESCRIPTION:Covoiturage possible depuis l’Ain : signalez-vous sur le grou
+ pe WhatsApp\nComité de soutien Glucksmann 2027 – 3e circonscription de 
+ l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,42 @@
+"""Rendez-vous du comité, dans l'ordre chronologique.
+
+id : identifiant (sert au nom du fichier agenda/<id>.ics)
+debut / fin : "AAAA-MM-JJTHH:MM", heure de Paris ; ou "jour": "AAAA-MM-JJ" pour un événement sur toute la journée
+lieu : adresse mise dans le fichier d'agenda ; detail : ligne affichée sous le titre sur le site
+inscription : True si le bouton « Je m'inscris » doit apparaître (quand le formulaire existe)
+"""
+
+EVENEMENTS = [
+    {
+        "id": "2026-12-19-tractage-gex",
+        "titre": "Tractage au marché de Gex",
+        "debut": "2026-12-19T11:00", "fin": "2026-12-19T13:00",
+        "lieu": "Marché de Gex, 01170 Gex",
+        "detail": "11h · Marché de Gex",
+        "inscription": True,
+    },
+    {
+        "id": "2027-01-13-au-coin-du-feu-ia",
+        "titre": "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?",
+        "debut": "2027-01-13T19:30", "fin": "2027-01-13T22:00",
+        "lieu": "Valserhône (adresse communiquée sur demande)",
+        "detail": "19h30 · Valserhône · adresse sur demande",
+        "inscription": True,
+    },
+    {
+        "id": "2027-01-14-reunion-campagne",
+        "titre": "Réunion de campagne",
+        "debut": "2027-01-14T19:00", "fin": "2027-01-14T21:30",
+        "lieu": "Salle Jean Monnet, Saint-Genis-Pouilly",
+        "detail": "19h · Salle Jean Monnet, Saint-Genis-Pouilly · militants et sympathisants · buffet canadien",
+        "inscription": True,
+    },
+    {
+        "id": "2027-01-31-meeting-toulouse",
+        "titre": "Grand meeting populaire à Toulouse",
+        "jour": "2027-01-31",
+        "lieu": "Toulouse",
+        "detail": "Covoiturage possible depuis l’Ain : signalez-vous sur le groupe WhatsApp",
+        "inscription": True,
+    },
+]

@@ -21,17 +21,11 @@ CARNET_BTN = "" if not _derniers else f"""
       <span><span class="lbl">Carnet de campagne</span><span class="sub">Dernier billet : {_html.escape(_derniers[0]['titre'])}, par {_html.escape(_derniers[0]['auteur'])}</span></span><span class="arr">→</span>
     </a>"""
 
-EVENTS = [
-    ("Sam.", "19", "déc.", "Tractage au marché de Gex", "11h · Marché de Gex"),
-    ("Mer.", "13", "janv.", "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?", "19h30 · Valserhône · adresse sur demande"),
-    ("Jeu.", "14", "janv.", "Réunion de campagne", "19h · Salle Jean Monnet, Saint-Genis-Pouilly · militants et sympathisants · buffet canadien"),
-    ("Dim.", "31", "janv.", "Grand meeting populaire à Toulouse", "Covoiturage possible depuis l’Ain : signalez-vous sur le groupe WhatsApp"),
-]
-
-events_html = "\n".join(f"""      <li class="ev">
-        <div class="date"><span class="d">{d}</span><span class="n">{n}</span><span class="m">{m}</span></div>
-        <div class="what"><p class="t">{t}</p><p class="s">{s}</p></div>
-      </li>""" for d, n, m, t, s in EVENTS)
+_spec_ag = _ilu.spec_from_file_location("build_agenda", Path(__file__).resolve().parent / "build_agenda.py")
+_ag = _ilu.module_from_spec(_spec_ag); _spec_ag.loader.exec_module(_ag)
+events_html = _ag.liste_html()
+ABO_WEBCAL = "webcal://glucksmann-ain.github.io/agenda.ics"
+ABO_GOOGLE = "https://calendar.google.com/calendar/render?cid=" + __import__("urllib.parse").parse.quote("webcal://glucksmann-ain.github.io/agenda.ics", safe="")
 
 html = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -80,6 +74,13 @@ html = f"""<!DOCTYPE html>
   .date .n {{ font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; font-size: 28px; line-height: 1.05; }}
   .what .t {{ font-weight: 700; font-size: 15.5px; }}
   .what .s {{ font-size: 13.5px; margin-top: 3px; color: #474c70; }}
+  .acts {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }}
+  .acts .lab {{ flex-basis: 100%; font-size: 12.5px; color: #474c70; }}
+  .ev .date {{ align-self: flex-start; }}
+  .act {{ font-size: 13px; font-weight: 600; color: var(--bleu); text-decoration: none; border: 1.5px solid var(--bleu); border-radius: 999px; padding: 6px 11px; min-height: 36px; display: inline-flex; align-items: center; }}
+  .act.ins {{ background: var(--mag); border-color: var(--mag); color: #fff; }}
+  .abo {{ margin-top: 10px; font-size: 13.5px; color: #474c70; }}
+  .abo a {{ color: var(--bleu); font-weight: 600; }}
   .vote {{ display: grid; gap: 10px; }}
   .vote .btn {{ border-left-color: var(--mag); }}
   .vote .lbl {{ font-size: 18px; }}
@@ -123,6 +124,7 @@ html = f"""<!DOCTYPE html>
   <ul class="agenda">
 {events_html}
   </ul>
+  <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="{ABO_WEBCAL}">iPhone, Mac, Outlook</a> · <a href="{ABO_GOOGLE}" target="_blank" rel="noopener">Google Agenda</a></p>
 
   <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
   <div class="vote">
@@ -140,6 +142,14 @@ html = f"""<!DOCTYPE html>
 <footer class="wrap">
   <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
+<script>
+{{
+  const now = new Date();
+  for (const li of document.querySelectorAll('.ev[data-fin]')) {{
+    if (new Date(li.dataset.fin) < now) li.remove();
+  }}
+}}
+</script>
 </body>
 </html>
 """

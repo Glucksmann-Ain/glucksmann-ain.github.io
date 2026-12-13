@@ -45,6 +45,13 @@
   .date .n { font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; font-size: 28px; line-height: 1.05; }
   .what .t { font-weight: 700; font-size: 15.5px; }
   .what .s { font-size: 13.5px; margin-top: 3px; color: #474c70; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .acts .lab { flex-basis: 100%; font-size: 12.5px; color: #474c70; }
+  .ev .date { align-self: flex-start; }
+  .act { font-size: 13px; font-weight: 600; color: var(--bleu); text-decoration: none; border: 1.5px solid var(--bleu); border-radius: 999px; padding: 6px 11px; min-height: 36px; display: inline-flex; align-items: center; }
+  .act.ins { background: var(--mag); border-color: var(--mag); color: #fff; }
+  .abo { margin-top: 10px; font-size: 13.5px; color: #474c70; }
+  .abo a { color: var(--bleu); font-weight: 600; }
   .vote { display: grid; gap: 10px; }
   .vote .btn { border-left-color: var(--mag); }
   .vote .lbl { font-size: 18px; }
@@ -89,23 +96,28 @@
 
   <h2 class="cond"><span class="box m">Prochains rendez-vous</span></h2>
   <ul class="agenda">
-      <li class="ev">
+      <li class="ev" data-fin="2026-12-19T13:00:00+01:00">
         <div class="date"><span class="d">Sam.</span><span class="n">19</span><span class="m">déc.</span></div>
-        <div class="what"><p class="t">Tractage au marché de Gex</p><p class="s">11h · Marché de Gex</p></div>
+        <div class="what"><p class="t">Tractage au marché de Gex</p><p class="s">11h · Marché de Gex</p>
+          <p class="acts"><span class="lab">Ajouter à mon agenda :</span><a class="act" href="agenda/2026-12-19-tractage-gex.ics">iPhone, Outlook</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Tractage+au+march%C3%A9+de+Gex&amp;dates=20261219T100000Z%2F20261219T120000Z&amp;location=March%C3%A9+de+Gex%2C+01170+Gex&amp;details=11h+%C2%B7+March%C3%A9+de+Gex%0Ahttps%3A%2F%2Fglucksmann-ain.github.io%2F" target="_blank" rel="noopener">Google</a></p></div>
       </li>
-      <li class="ev">
+      <li class="ev" data-fin="2027-01-13T22:00:00+01:00">
         <div class="date"><span class="d">Mer.</span><span class="n">13</span><span class="m">janv.</span></div>
-        <div class="what"><p class="t">Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?</p><p class="s">19h30 · Valserhône · adresse sur demande</p></div>
+        <div class="what"><p class="t">Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?</p><p class="s">19h30 · Valserhône · adresse sur demande</p>
+          <p class="acts"><span class="lab">Ajouter à mon agenda :</span><a class="act" href="agenda/2027-01-13-au-coin-du-feu-ia.ics">iPhone, Outlook</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Au+coin+du+feu+%3A+l%E2%80%99IA%2C+faut-il+lutter+contre+ou+faire+avec+%3F&amp;dates=20270113T183000Z%2F20270113T210000Z&amp;location=Valserh%C3%B4ne+%28adresse+communiqu%C3%A9e+sur+demande%29&amp;details=19h30+%C2%B7+Valserh%C3%B4ne+%C2%B7+adresse+sur+demande%0Ahttps%3A%2F%2Fglucksmann-ain.github.io%2F" target="_blank" rel="noopener">Google</a></p></div>
       </li>
-      <li class="ev">
+      <li class="ev" data-fin="2027-01-14T21:30:00+01:00">
         <div class="date"><span class="d">Jeu.</span><span class="n">14</span><span class="m">janv.</span></div>
-        <div class="what"><p class="t">Réunion de campagne</p><p class="s">19h · Salle Jean Monnet, Saint-Genis-Pouilly · militants et sympathisants · buffet canadien</p></div>
+        <div class="what"><p class="t">Réunion de campagne</p><p class="s">19h · Salle Jean Monnet, Saint-Genis-Pouilly · militants et sympathisants · buffet canadien</p>
+          <p class="acts"><span class="lab">Ajouter à mon agenda :</span><a class="act" href="agenda/2027-01-14-reunion-campagne.ics">iPhone, Outlook</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=R%C3%A9union+de+campagne&amp;dates=20270114T180000Z%2F20270114T203000Z&amp;location=Salle+Jean+Monnet%2C+Saint-Genis-Pouilly&amp;details=19h+%C2%B7+Salle+Jean+Monnet%2C+Saint-Genis-Pouilly+%C2%B7+militants+et+sympathisants+%C2%B7+buffet+canadien%0Ahttps%3A%2F%2Fglucksmann-ain.github.io%2F" target="_blank" rel="noopener">Google</a></p></div>
       </li>
-      <li class="ev">
+      <li class="ev" data-fin="2027-02-01T00:00:00+01:00">
         <div class="date"><span class="d">Dim.</span><span class="n">31</span><span class="m">janv.</span></div>
-        <div class="what"><p class="t">Grand meeting populaire à Toulouse</p><p class="s">Covoiturage possible depuis l’Ain : signalez-vous sur le groupe WhatsApp</p></div>
+        <div class="what"><p class="t">Grand meeting populaire à Toulouse</p><p class="s">Covoiturage possible depuis l’Ain : signalez-vous sur le groupe WhatsApp</p>
+          <p class="acts"><span class="lab">Ajouter à mon agenda :</span><a class="act" href="agenda/2027-01-31-meeting-toulouse.ics">iPhone, Outlook</a><a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grand+meeting+populaire+%C3%A0+Toulouse&amp;dates=20270131%2F20270201&amp;location=Toulouse&amp;details=Covoiturage+possible+depuis+l%E2%80%99Ain+%3A+signalez-vous+sur+le+groupe+WhatsApp%0Ahttps%3A%2F%2Fglucksmann-ain.github.io%2F" target="_blank" rel="noopener">Google</a></p></div>
       </li>
   </ul>
+  <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="webcal://glucksmann-ain.github.io/agenda.ics">iPhone, Mac, Outlook</a> · <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fglucksmann-ain.github.io%2Fagenda.ics" target="_blank" rel="noopener">Google Agenda</a></p>
 
   <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
   <div class="vote">
@@ -123,5 +135,13 @@
 <footer class="wrap">
   <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
+<script>
+{
+  const now = new Date();
+  for (const li of document.querySelectorAll('.ev[data-fin]')) {
+    if (new Date(li.dataset.fin) < now) li.remove();
+  }
+}
+</script>
 </body>
 </html>

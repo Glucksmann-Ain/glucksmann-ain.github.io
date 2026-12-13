@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Comité Glucksmann 2027 · Ain
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2026-12-19-tractage-gex@glucksmann-ain.github.io
+DTSTAMP:20261213T135901Z
+DTSTART:20261219T100000Z
+DTEND:20261219T120000Z
+SUMMARY:Tractage au marché de Gex
+LOCATION:Marché de Gex\, 01170 Gex
+DESCRIPTION:11h · Marché de Gex\nComité de soutien Glucksmann 2027 – 3
+ e circonscription de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-au-coin-du-feu-ia@glucksmann-ain.github.io
+DTSTAMP:20261213T135901Z
+DTSTART:20270113T183000Z
+DTEND:20270113T210000Z
+SUMMARY:Au coin du feu : l’IA\, faut-il lutter contre ou faire avec ?
+LOCATION:Valserhône (adresse communiquée sur demande)
+DESCRIPTION:19h30 · Valserhône · adresse sur demande\nComité de soutien
+  Glucksmann 2027 – 3e circonscription de l’Ain : https://glucksmann-ai
+ n.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-reunion-campagne@glucksmann-ain.github.io
+DTSTAMP:20261213T135901Z
+DTSTART:20270114T180000Z
+DTEND:20270114T203000Z
+SUMMARY:Réunion de campagne
+LOCATION:Salle Jean Monnet\, Saint-Genis-Pouilly
+DESCRIPTION:19h · Salle Jean Monnet\, Saint-Genis-Pouilly · militants et 
+ sympathisants · buffet canadien\nComité de soutien Glucksmann 2027 – 3
+ e circonscription de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
+DTSTAMP:20261213T135901Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Grand meeting populaire à Toulouse
+LOCATION:Toulouse
+DESCRIPTION:Covoiturage possible depuis l’Ain : signalez-vous sur le grou
+ pe WhatsApp\nComité de soutien Glucksmann 2027 – 3e circonscription de 
+ l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR
