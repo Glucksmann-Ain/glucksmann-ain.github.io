@@ -117,6 +117,9 @@ html = f"""<!DOCTYPE html>
     </a>
     <a class="btn" href="comparatifs.html">
       <span><span class="lbl">Comparer les programmes</span><span class="sub">Ce que proposent les candidats, thème par thème, expliqué simplement</span></span><span class="arr">→</span>
+    </a>
+    <a class="btn" href="quiz.html">
+      <span><span class="lbl">Le quiz : La Bataille de France</span><span class="sub">Testez vos connaissances : 3 vies, des séries, de Recrue à Général</span></span><span class="arr">→</span>
     </a>{CARNET_BTN}
     <a class="btn" href="outils.html">
       <span><span class="lbl">Boîte à outils</span><span class="sub">Tract, livret, discours et visuels à télécharger et partager</span></span><span class="arr">→</span>
