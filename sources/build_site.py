@@ -115,6 +115,9 @@ html = f"""<!DOCTYPE html>
     <a class="btn" href="programme.html">
       <span><span class="lbl">Le programme en {N} propositions</span><span class="sub">Pouvoir d’achat, transports, énergie, Europe… avec recherche par thème</span></span><span class="arr">→</span>
     </a>{CARNET_BTN}
+    <a class="btn" href="outils.html">
+      <span><span class="lbl">Boîte à outils</span><span class="sub">Tract, livret, discours, fiches et visuels à télécharger et partager</span></span><span class="arr">→</span>
+    </a>
     <a class="btn" href="{OFFICIEL}" target="_blank" rel="noopener">
       <span><span class="lbl">Le site officiel de la campagne</span><span class="sub">glucks2027.fr : actualités et dons</span></span><span class="arr">→</span>
     </a>
