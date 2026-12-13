@@ -259,5 +259,17 @@ for _f in sorted(_pl.Path(__file__).resolve().parent.glob("quiz_serie*.py"),
     _spec.loader.exec_module(_mod)
     QUESTIONS += getattr(_mod, "SERIE_" + _f.stem.replace("quiz_serie", ""))
 
+# Classement des militants : le quiz envoie pseudo et score à un formulaire Google
+# (« Quiz La Bataille de France - classement »), et lit les réponses dans le classeur
+# publié sur le web au format CSV. Tant que « csv » est vide, le classement affiche « bientôt ».
+# Classeur des réponses : https://docs.google.com/spreadsheets/d/1AMZVlJ4DXh9bYigwp_cDjz5-0vAwsRJTH5hOWDnd9hU/edit
+# (pour retirer un pseudo, supprimer sa ligne dans ce classeur).
+CLASSEMENT = {
+    "formulaire": "https://docs.google.com/forms/d/e/1FAIpQLSf9H7hrD2LPrUh2WMLWDaAXe8XFGB-pXrujPall9tvnpbsQ5w/formResponse",
+    "champs": {"pseudo": "entry.1766588594", "score": "entry.131467172",
+               "bonnes": "entry.439742303", "serie": "entry.1170149605"},
+    "csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTu8SXiwPkTTHxcqZkvOWL6zeffwPsXq0lFQKMdNGOZ0PCyMx8ZH_ILRmR0wqrAH1_wty0PmZfoz3m2/pub?gid=158623985&single=true&output=csv",
+}
+
 GRADES = [(0, "Recrue"), (50, "Soldat"), (120, "Caporal"), (250, "Sergent"), (400, "Lieutenant"),
           (600, "Capitaine"), (850, "Commandant"), (1100, "Colonel"), (1400, "Général")]
