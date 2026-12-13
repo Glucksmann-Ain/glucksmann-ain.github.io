@@ -119,6 +119,7 @@ def build(sortie: Path):
 <style>
 :root {{ color-scheme: light; --papier: #efe3c4; --papier2: #e5d3a6; --encre: #1e1b18; --bleu: #1f3a6b; --rouge: #b8292b; --or: #c99a2e; --gris: #6b6152; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }}
+html, body {{ overflow-x: clip; }}
 body {{ font: 17px/1.5 'Libre Franklin', Arial, sans-serif; color: var(--encre); background: var(--papier);
   background-image: radial-gradient(ellipse at center, transparent 55%, rgba(120,90,40,.25) 100%), repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 2px, transparent 2px 5px); min-height: 100vh; overflow-x: clip; }}
 .titre {{ font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; letter-spacing: .5px; }}

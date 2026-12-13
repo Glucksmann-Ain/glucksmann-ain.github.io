@@ -52,7 +52,7 @@ QUESTIONS = [
     ("sante", "Quel ministre, ancien ouvrier, a mis en œuvre la Sécurité sociale à partir de 1945 ?",
      ["Ambroise Croizat", "Léon Blum", "Pierre Mendès France", "Jean Jaurès"],
      "Ancien ouvrier ajusteur-outilleur devenu ministre du Travail, Ambroise Croizat a regroupé les assurances sociales dans une caisse unique.",
-     ("Hérodote, « La France se dote d'une Sécurité sociale révolutionnaire »", "https://www.herodote.net/dossier-352.php")),
+     ("Hérodote, « La France se dote d'une Sécurité sociale révolutionnaire »", "https://www.herodote.net/4_19_octobre_1945-evenement-19451004.php")),
     ("social", "Combien de salariés sont morts d'un accident du travail en France en 2024 ?",
      ["764", "76", "7 640", "12"],
      "C'est tout l'enjeu de la loi intégrale sur la dignité des travailleurs que propose Raphaël Glucksmann, écrite avec les partenaires sociaux.",
@@ -238,6 +238,16 @@ QUESTIONS = [
      "Les médecins rajeunissent : 31 % ont moins de 40 ans, contre 17 % en 2012.",
      ("Vie publique, la politique contre les déserts médicaux", "https://www.vie-publique.fr/eclairage/24080-sante-quelle-politique-publique-contre-les-deserts-medicaux")),
 ]
+
+# Séries suivantes : un fichier quiz_serieN.py par série, chacun avec une liste SERIE_N
+# au même format. Elles s'ajoutent toutes seules à la banque.
+import importlib.util as _iu, pathlib as _pl
+for _f in sorted(_pl.Path(__file__).resolve().parent.glob("quiz_serie*.py"),
+                 key=lambda f: int(f.stem.replace("quiz_serie", "") or 0)):
+    _spec = _iu.spec_from_file_location(_f.stem, _f)
+    _mod = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    QUESTIONS += getattr(_mod, "SERIE_" + _f.stem.replace("quiz_serie", ""))
 
 GRADES = [(0, "Recrue"), (50, "Soldat"), (120, "Caporal"), (250, "Sergent"), (400, "Lieutenant"),
           (600, "Capitaine"), (850, "Commandant"), (1100, "Colonel"), (1400, "Général")]
