@@ -18,14 +18,6 @@ RUBRIQUES = [
         ],
     },
     {
-        "titre": "Pour tracter",
-        "intro": "Les fiches du comité pour répondre aux questions sur le terrain.",
-        "outils": [
-            {"fichier": "fiche-questions-frontaliers.pdf", "apercu": "apercu-fiche-questions-frontaliers.jpg",
-             "titre": "Fiche « Questions des frontaliers »", "description": "Les réponses aux questions qu’on nous pose le plus au marché et aux portes.", "format": "PDF · 1 page A4"},
-        ],
-    },
-    {
         "titre": "Les visuels du comité",
         "intro": "À partager sur WhatsApp, Facebook ou Instagram.",
         "outils": [

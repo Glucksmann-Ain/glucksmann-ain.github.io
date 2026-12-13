@@ -19,8 +19,8 @@ EVENEMENTS = [
         "id": "2027-01-13-au-coin-du-feu-ia",
         "titre": "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?",
         "debut": "2027-01-13T19:30", "fin": "2027-01-13T22:00",
-        "lieu": "Valserhône (adresse communiquée sur demande)",
-        "detail": "19h30 · Valserhône · adresse sur demande",
+        "lieu": "Valserhône (adresse sur demande au 06 52 61 57 46)",
+        "detail": "19h30 · Valserhône · adresse sur demande au 06 52 61 57 46",
         "inscription": True,
     },
     {

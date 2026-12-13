@@ -7,7 +7,7 @@ X-WR-CALNAME:Comité Glucksmann 2027 · Ain
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
 UID:2026-12-19-tractage-gex@glucksmann-ain.github.io
-DTSTAMP:20261213T140120Z
+DTSTAMP:20261213T141138Z
 DTSTART:20261219T100000Z
 DTEND:20261219T120000Z
 SUMMARY:Tractage au marché de Gex
@@ -18,19 +18,19 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-au-coin-du-feu-ia@glucksmann-ain.github.io
-DTSTAMP:20261213T140120Z
+DTSTAMP:20261213T141138Z
 DTSTART:20270113T183000Z
 DTEND:20270113T210000Z
 SUMMARY:Au coin du feu : l’IA\, faut-il lutter contre ou faire avec ?
-LOCATION:Valserhône (adresse communiquée sur demande)
-DESCRIPTION:19h30 · Valserhône · adresse sur demande\nComité de soutien
-  Glucksmann 2027 – 3e circonscription de l’Ain : https://glucksmann-ai
- n.github.io
+LOCATION:Valserhône (adresse sur demande au 06 52 61 57 46)
+DESCRIPTION:19h30 · Valserhône · adresse sur demande au 06 52 61 57 46\n
+ Comité de soutien Glucksmann 2027 – 3e circonscription de l’Ain : htt
+ ps://glucksmann-ain.github.io
 URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-14-reunion-campagne@glucksmann-ain.github.io
-DTSTAMP:20261213T140120Z
+DTSTAMP:20261213T141138Z
 DTSTART:20270114T180000Z
 DTEND:20270114T203000Z
 SUMMARY:Réunion de campagne
@@ -42,7 +42,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
-DTSTAMP:20261213T140120Z
+DTSTAMP:20261213T141138Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Grand meeting populaire à Toulouse

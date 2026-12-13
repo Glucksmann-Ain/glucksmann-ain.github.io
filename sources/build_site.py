@@ -17,8 +17,8 @@ _spec = _ilu.spec_from_file_location("build_carnet", Path(__file__).resolve().pa
 _bc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bc)
 _derniers = _bc.billets("--brouillons" in _sys.argv)
 CARNET_BTN = "" if not _derniers else f"""
-    <a class="btn" href="carnet.html#{_derniers[0]['slug']}">
-      <span><span class="lbl">Carnet de campagne</span><span class="sub">Dernier billet : {_html.escape(_derniers[0]['titre'])}, par {_html.escape(_derniers[0]['auteur'])}</span></span><span class="arr">→</span>
+    <a class="btn" href="carnet.html">
+      <span><span class="lbl">Carnet de campagne</span><span class="sub">Meetings, tractages, réunions : la campagne racontée par celles et ceux qui la font</span></span><span class="arr">→</span>
     </a>"""
 
 _spec_ag = _ilu.spec_from_file_location("build_agenda", Path(__file__).resolve().parent / "build_agenda.py")
@@ -110,13 +110,13 @@ html = f"""<!DOCTYPE html>
       <span><span class="lbl">Rejoindre le groupe WhatsApp</span><span class="sub">Les rendez-vous et les nouvelles du comité de soutien</span></span><span class="arr">→</span>
     </a>
     <a class="btn" href="{FORM}" target="_blank" rel="noopener">
-      <span><span class="lbl">Je veux m’engager</span><span class="sub">Tracter, boîter, coller, accueillir un Au coin du feu : dites-nous comment aider</span></span><span class="arr">→</span>
+      <span><span class="lbl">Je veux m’engager</span><span class="sub">Tracter, boîter, coller, accueillir un café débat : dites-nous comment aider</span></span><span class="arr">→</span>
     </a>
     <a class="btn" href="programme.html">
       <span><span class="lbl">Le programme en {N} propositions</span><span class="sub">Pouvoir d’achat, transports, énergie, Europe… avec recherche par thème</span></span><span class="arr">→</span>
     </a>{CARNET_BTN}
     <a class="btn" href="outils.html">
-      <span><span class="lbl">Boîte à outils</span><span class="sub">Tract, livret, discours, fiches et visuels à télécharger et partager</span></span><span class="arr">→</span>
+      <span><span class="lbl">Boîte à outils</span><span class="sub">Tract, livret, discours et visuels à télécharger et partager</span></span><span class="arr">→</span>
     </a>
     <a class="btn" href="{OFFICIEL}" target="_blank" rel="noopener">
       <span><span class="lbl">Le site officiel de la campagne</span><span class="sub">glucks2027.fr : actualités et dons</span></span><span class="arr">→</span>
