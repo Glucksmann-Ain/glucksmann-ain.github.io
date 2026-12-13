@@ -7,13 +7,13 @@ X-WR-CALNAME:Tractage au marché de Gex
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
 UID:2026-12-19-tractage-gex@glucksmann-ain.github.io
-DTSTAMP:20261213T152429Z
-DTSTART:20261219T100000Z
-DTEND:20261219T120000Z
+DTSTAMP:20261213T195838Z
+DTSTART:20261219T093000Z
+DTEND:20261219T113000Z
 SUMMARY:Tractage au marché de Gex
 LOCATION:Marché de Gex\, 01170 Gex
-DESCRIPTION:11h · Marché de Gex\nComité de soutien Glucksmann 2027 – 3
- e circonscription de l’Ain : https://glucksmann-ain.github.io
+DESCRIPTION:10h30 à 12h30 · Marché de Gex\nComité de soutien Glucksmann
+  2027 – 3e circonscription de l’Ain : https://glucksmann-ain.github.io
 URL:https://glucksmann-ain.github.io/
 END:VEVENT
 END:VCALENDAR

@@ -7,7 +7,7 @@ X-WR-CALNAME:Grand meeting populaire à Toulouse
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
 UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
-DTSTAMP:20261213T152429Z
+DTSTAMP:20261213T195838Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Grand meeting populaire à Toulouse

@@ -10,9 +10,9 @@ EVENEMENTS = [
     {
         "id": "2026-12-19-tractage-gex",
         "titre": "Tractage au marché de Gex",
-        "debut": "2026-12-19T11:00", "fin": "2026-12-19T13:00",
+        "debut": "2026-12-19T10:30", "fin": "2026-12-19T12:30",
         "lieu": "Marché de Gex, 01170 Gex",
-        "detail": "11h · Marché de Gex",
+        "detail": "10h30 à 12h30 · Marché de Gex",
         "inscription": True,
     },
     {
