@@ -323,7 +323,6 @@ DEFS = f"""<defs>
 
 def svg():
     corps = (fond() + globe() + dragon() + ours() + aigle() + cocarde_brisee()
-             + rire(34, 92, -10, "HA ! HA !") + rire(600, 66, 8, "HA ! HA !") + rire(330, 44, -6, "HA !", 30)
              + bandeau())
     return (f'<svg viewBox="0 0 {W} {H}" role="img" class="allegorie" '
             f'aria-label="Game over : un aigle, un ours et un dragon éclatent de rire, agrippés au globe, au-dessus d’une cocarde brisée">'
