@@ -2,6 +2,7 @@
 Usage : python3 build_comparatifs.py [chemin de sortie]  (par défaut ../comparatifs.html)"""
 import base64, html, importlib.util, re, sys
 from pathlib import Path
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("comparatifs", HERE / "comparatifs.py")
@@ -207,7 +208,7 @@ def build(sortie: Path):
 </body>
 </html>
 """
-    sortie.write_text(page, encoding="utf-8")
+    sortie.write_text(bouton_accueil(page), encoding="utf-8")
     return sortie
 
 

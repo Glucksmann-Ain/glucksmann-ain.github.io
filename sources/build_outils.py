@@ -3,6 +3,7 @@ import base64, html, importlib.util, urllib.parse
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -138,7 +139,7 @@ def construire():
 </body>
 </html>
 """
-    (ROOT / "outils.html").write_text(page, encoding="utf-8")
+    (ROOT / "outils.html").write_text(bouton_accueil(page), encoding="utf-8")
     print(ROOT / "outils.html")
 
 

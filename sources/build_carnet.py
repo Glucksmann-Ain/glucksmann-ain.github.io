@@ -6,6 +6,7 @@ python3 build_carnet.py --brouillons -> inclut les brouillons (aperçu local, ne
 import base64, html, importlib.util, sys, urllib.parse
 from datetime import date
 from pathlib import Path
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -151,7 +152,7 @@ def construire(avec_brouillons=False):
 </html>
 """
     out = ROOT / "carnet.html"
-    out.write_text(page, encoding="utf-8")
+    out.write_text(bouton_accueil(page), encoding="utf-8")
     print(out, len(bs), "billet(s)")
 
 

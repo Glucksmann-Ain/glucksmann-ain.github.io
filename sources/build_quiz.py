@@ -2,6 +2,7 @@
 Usage : python3 build_quiz.py [chemin de sortie]  (par défaut ../quiz.html)"""
 import hashlib, importlib.util, json, math, sys
 from pathlib import Path
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("quiz", HERE / "quiz.py")
@@ -20,54 +21,8 @@ def rayons(cx, cy, n, r, c1, c2):
 
 
 INK = "#1e1b18"
-ALLEGORIE = f"""<svg viewBox="0 0 640 400" role="img" aria-label="Un aigle, un ours et un dragon attablés, hilares" class="allegorie">
-<rect width="640" height="400" fill="#efe3c4"/>
-<g opacity=".55">{rayons(320, 330, 28, 520, "#e2cf9c", "#efe3c4")}</g>
-<g stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <!-- ours -->
-  <ellipse cx="150" cy="335" rx="108" ry="62" fill="#6e4226"/>
-  <circle cx="92" cy="158" r="25" fill="#8b5a33"/><circle cx="92" cy="158" r="12" fill="#c48a5a" stroke-width="3"/>
-  <circle cx="208" cy="158" r="25" fill="#8b5a33"/><circle cx="208" cy="158" r="12" fill="#c48a5a" stroke-width="3"/>
-  <circle cx="150" cy="215" r="72" fill="#8b5a33"/>
-  <ellipse cx="150" cy="248" rx="42" ry="32" fill="#dcb98f"/>
-  <ellipse cx="150" cy="230" rx="15" ry="10" fill="{INK}"/>
-  <path d="M108 200 q13 -15 26 0 M166 200 q13 -15 26 0" fill="none" stroke-width="5"/>
-  <path d="M126 252 q24 40 48 0 z" fill="#7a1b1b"/>
-  <ellipse cx="150" cy="270" rx="11" ry="6" fill="#d0575a" stroke-width="2"/>
-  <path d="M118 212 q-6 10 0 16 q6 -6 0 -16z" fill="#7fb3d5" stroke-width="2"/>
-  <ellipse cx="92" cy="322" rx="30" ry="15" fill="#8b5a33"/>
-  <!-- aigle -->
-  <path d="M218 335 Q236 252 320 256 Q404 252 422 335 Z" fill="#5a3a22"/>
-  <path d="M268 232 Q258 160 320 138 Q382 160 372 232 Q352 266 320 266 Q288 266 268 232 Z" fill="#f7f3e8"/>
-  <path d="M296 146 l8 -15 l7 12 l9 -16 l7 13 l9 -14" fill="none" stroke-width="3"/>
-  <path d="M282 192 q15 -14 30 0 M328 192 q15 -14 30 0" fill="none" stroke-width="5"/>
-  <path d="M276 178 l34 8 M364 178 l-34 8" fill="none" stroke-width="5"/>
-  <path d="M298 206 Q320 190 342 206 L338 230 Q320 222 302 230 Z" fill="#e8b32c"/>
-  <path d="M304 234 Q320 248 336 234 Q330 262 320 262 Q310 262 304 234 Z" fill="#7a1b1b"/>
-  <path d="M313 228 Q320 246 327 228" fill="#e8b32c" stroke-width="3"/>
-  <path d="M308 252 Q320 270 332 252 Q320 258 308 252 Z" fill="#e8b32c" stroke-width="3"/>
-  <path d="M288 322 l-8 14 M300 322 l-2 16 M312 322 l4 14 M328 322 l-4 14 M340 322 l2 16 M352 322 l8 14" fill="none" stroke="#e8b32c" stroke-width="6"/>
-  <!-- dragon -->
-  <path d="M398 335 Q418 258 490 262 Q562 258 582 335 Z" fill="#8f1d1d"/>
-  <path d="M456 168 Q440 118 416 104 Q446 126 464 162 Z" fill="#d9a520"/>
-  <path d="M524 168 Q540 118 564 104 Q534 126 516 162 Z" fill="#d9a520"/>
-  <path d="M428 232 Q426 166 490 154 Q554 166 552 232 Q550 272 490 274 Q430 272 428 232 Z" fill="#c8312c"/>
-  <path d="M432 200 l-16 -6 l12 16 l-18 4 l18 10 M548 200 l16 -6 l-12 16 l18 4 l-18 10" fill="#d9a520" stroke-width="3"/>
-  <path d="M454 196 q14 -14 28 0 M498 196 q14 -14 28 0" fill="none" stroke-width="5"/>
-  <ellipse cx="478" cy="220" rx="5" ry="3" fill="{INK}" stroke-width="2"/><ellipse cx="502" cy="220" rx="5" ry="3" fill="{INK}" stroke-width="2"/>
-  <path d="M450 234 Q490 300 530 234 Z" fill="#4a0f0f"/>
-  <path d="M458 236 l6 10 l6 -9 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -9" fill="#fff" stroke-width="2"/>
-  <path d="M448 226 Q408 228 392 262 M532 226 Q572 228 588 262" fill="none" stroke="#d9a520" stroke-width="5"/>
-  <!-- table -->
-  <rect x="14" y="318" width="612" height="82" fill="#7a4a2a"/>
-  <path d="M14 330 H626" stroke="#a0683e" stroke-width="3"/>
-</g>
-<g font-family="'Alfa Slab One', Georgia, serif" font-size="26" fill="{INK}">
-  <text x="28" y="110" transform="rotate(-10 28 110)">HA HA !</text>
-  <text x="262" y="94">HO HO !</text>
-  <text x="566" y="150" transform="rotate(12 566 150)">HÉ HÉ !</text>
-</g>
-</svg>"""
+from fin_empires import svg as _fin
+ALLEGORIE = _fin()
 
 COCARDE = """<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#b8292b" stroke="#1e1b18" stroke-width="3"/><circle cx="50" cy="50" r="32" fill="#f7f3e8"/><circle cx="50" cy="50" r="16" fill="#1f3a6b"/></svg>"""
 
@@ -241,7 +196,6 @@ body {{ font: 17px/1.5 'Libre Franklin', Arial, sans-serif; color: var(--encre);
 #fin {{ padding-top: 16px; text-align: center; }}
 .scene {{ position: relative; border: 3px solid var(--encre); box-shadow: 5px 5px 0 var(--encre); background: var(--papier); }}
 .allegorie {{ display: block; width: 100%; height: auto; }}
-.gameover {{ position: absolute; left: 50%; top: 86%; transform: translate(-50%, -50%) rotate(-9deg); font: 400 clamp(38px, 11vw, 78px)/1 'Alfa Slab One', Georgia, serif; color: var(--rouge); border: 6px double var(--rouge); padding: 6px 18px; background: rgba(239,227,196,.78); white-space: nowrap; }}
 .victoire {{ padding: 26px 10px; background: var(--bleu); color: #f7f3e8; }}
 .victoire h2 {{ font-size: clamp(40px, 11vw, 70px); color: #f3d98b; }}
 .message {{ font: 400 clamp(20px, 5vw, 26px)/1.25 'Alfa Slab One', Georgia, serif; margin-top: 18px; color: var(--bleu); }}
@@ -360,7 +314,7 @@ function suivant() {{
 }}
 function terminer() {{
   const perdu = S.vies === 0;
-  $('scene').innerHTML = perdu ? ALLEGORIE + '<div class="gameover">GAME OVER</div>'
+  $('scene').innerHTML = perdu ? ALLEGORIE
     : '<div class="victoire"><h2 class="titre">VICTOIRE !</h2><p class="tape">Tu as répondu aux ' + D.questions.length + ' questions.</p></div>';
   $('message').textContent = perdu ? 'Les empires rigolent… Reprends le combat !' : 'La France libre tient bon. Bravo !';
   $('f-score').textContent = S.score;
@@ -385,7 +339,7 @@ majRecord();
 </body>
 </html>
 """
-    sortie.write_text(page, encoding="utf-8")
+    sortie.write_text(bouton_accueil(page, "quiz"), encoding="utf-8")
     return sortie
 
 

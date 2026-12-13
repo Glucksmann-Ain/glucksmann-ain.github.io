@@ -1,6 +1,7 @@
 """Build programme.html (searchable directory of proposals) and add a link to it on the site's index page."""
 import base64, json, re, importlib.util
 from pathlib import Path
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("data", HERE / "data.py")
@@ -235,7 +236,7 @@ render();
 </html>
 """
 out = (HERE.parent / "programme.html")
-out.write_text(html, encoding="utf-8")
+out.write_text(bouton_accueil(html), encoding="utf-8")
 print(out, len(html))
 
 # Add a link to the programme page on the index page (after the "Je veux m'engager" button), once.

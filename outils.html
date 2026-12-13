@@ -180,5 +180,15 @@
   }
 }
 </script>
+<style>
+.vers-accueil { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 999px;
+  background: #283583; color: #fff; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 2px 8px rgba(20,25,70,.35); font: 600 15px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: .02em;
+  text-decoration: none; }
+.vers-accueil:hover, .vers-accueil:focus-visible { filter: brightness(1.15); }
+body { padding-bottom: 64px; }
+@media print { .vers-accueil { display: none; } }
+</style>
+<a class="vers-accueil" href="index.html" aria-label="Revenir à l'accueil du site"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.5h4.2V14h3.6v5.5H18V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Accueil</span></a>
 </body>
 </html>
