@@ -258,7 +258,7 @@ function terminer() {
   const perdu = S.vies === 0;
   $('scene').innerHTML = perdu ? ALLEGORIE
     : '<div class="victoire"><h2 class="titre">VICTOIRE !</h2><p class="tape">Tu as répondu aux ' + D.questions.length + ' questions.</p></div>';
-  $('message').textContent = perdu ? 'Reprends le combat !' : 'La France libre tient bon. Bravo !';
+  $('message').textContent = perdu ? 'Reprends la lutte !' : 'La France libre tient bon. Bravo !';
   $('f-score').textContent = S.score;
   $('f-bonnes').textContent = S.bonnes;
   $('f-serie').textContent = S.meilleure;
