@@ -32,7 +32,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glucksmann 2027 · Comité de soutien de la 3e circonscription de l’Ain</title>
+<title>L’Ain avec Glucksmann · Comité de soutien de la 3e circonscription de l’Ain</title>
 <meta name="claude:search" content="Page d’accueil du comité de soutien à Raphaël Glucksmann pour la présidentielle 2027 dans la 3e circonscription de l’Ain. On y rejoint le groupe WhatsApp, on s’inscrit pour s’engager, on consulte l’agenda des actions et les liens pour voter. Mise en page bleu nuit et magenta, façon page de liens de campagne.">
 <meta name="description" content="Comité de soutien local à Raphaël Glucksmann dans la 3e circonscription de l’Ain : rejoindre le groupe, s’engager, les prochains rendez-vous.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
@@ -98,7 +98,7 @@ html = f"""<!DOCTYPE html>
       <div class="cond kicker"><span class="box w">Comité de soutien</span></div>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
-    <h1 class="cond">Rejoindre<span class="pk">la campagne</span></h1>
+    <h1 class="cond">L’Ain avec<span class="pk">Glucksmann</span></h1>
     <div class="cond tags"><span class="box m">3ème circonscription</span><span class="box w">de l’Ain</span></div>
     <p class="intro">Pays de Gex et Pays bellegardien : militants et sympathisants, encartés ou non, on se mobilise ensemble pour Raphaël Glucksmann.</p>
   </div>
