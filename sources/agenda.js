@@ -1,4 +1,5 @@
-// Ajoute à l'agenda de l'accueil les actions validées (onglet « Publié » du classeur des propositions).
+// Agenda (accueil et page agenda) : masque les rendez-vous passés, ajoute les actions proposées et validées
+// (onglet « Publié » du classeur des propositions, si C.csv), trie, puis limite à C.limite (accueil) ou range par mois.
 // Même lecture des colonnes que build_agenda.py ; tout le texte passe par textContent (jamais innerHTML).
 const norm = t => (t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const COLS = [['type', 'type'], ['titre', 'titre'], ['date', 'date'], ['heure de debut', 'debut'], ['heure de fin', 'fin'],
@@ -37,8 +38,8 @@ const utc = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function lien(cls, href, txt) { const a = el('a', cls, txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
-fetch(C.csv, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(texte => {
-  const rows = parseCSV(texte.replace(/^﻿/, ''));
+function ajouter(texte) {
+  const rows = parseCSV(texte.replace(/^\ufeff/, ''));
   if (rows.length < 2) return;
   const idx = {};
   rows[0].forEach((h, i) => { const n = norm(h); for (const [deb, cle] of COLS) if (n.startsWith(deb) && !(cle in idx)) { idx[cle] = i; break; } });
@@ -75,5 +76,26 @@ fetch(C.csv, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(texte =
     li.append(dt, what);
     ul.append(li);
   }
-  [...ul.children].sort((a, b) => (a.dataset.debut || '').localeCompare(b.dataset.debut || '')).forEach(li => ul.append(li));
-}).catch(() => {});
+}
+function ranger() {
+  const ul = document.querySelector('.agenda');
+  ul.querySelectorAll('.mois').forEach(li => li.remove());
+  const now = new Date();
+  const evs = [...ul.querySelectorAll('.ev')].filter(li => { if (li.dataset.fin && new Date(li.dataset.fin) < now) { li.remove(); return false; } return true; });
+  evs.sort((a, b) => (a.dataset.debut || '').localeCompare(b.dataset.debut || ''));
+  let mois = '';
+  evs.forEach((li, i) => {
+    li.hidden = !!C.limite && i >= C.limite;
+    if (C.parMois) {
+      const [a, m] = (li.dataset.debut || '').split('-');
+      if (`${a}-${m}` !== mois) { mois = `${a}-${m}`; const h = el('li', 'mois cond'); h.append(el('span', 'box m', `${C.moisLongs[+m - 1]} ${a}`)); ul.append(h); }
+    }
+    ul.append(li);
+  });
+  const vide = document.querySelector('.agenda-vide');
+  if (vide) vide.hidden = evs.length > 0;
+  const plus = document.querySelector('.agenda-plus');
+  if (plus && C.limite) plus.querySelector('.sub').textContent = evs.length > C.limite ? `${evs.length - C.limite === 1 ? '1 autre rendez-vous' : `${evs.length - C.limite} autres rendez-vous`}, le calendrier complet et l’abonnement` : 'Le calendrier complet et l’abonnement à votre agenda';
+}
+ranger();
+if (C.csv) fetch(C.csv, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { ajouter(t); ranger(); }).catch(() => {});

@@ -24,16 +24,20 @@ CARNET_BTN = "" if not _derniers else f"""
 _spec_ag = _ilu.spec_from_file_location("build_agenda", Path(__file__).resolve().parent / "build_agenda.py")
 _ag = _ilu.module_from_spec(_spec_ag); _spec_ag.loader.exec_module(_ag)
 events_html = _ag.liste_html()
-import json as _json
+import json as _json, re
 PROPOSER_BTN = "" if not _ag.PROPOSER else f"""
   <a class="btn propose" href="{_html.escape(_ag.PROPOSER)}" target="_blank" rel="noopener">
     <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez vous ? Proposez-le, on le publie après validation.</span></span><span class="arr">→</span>
   </a>"""
-# Actions validées publiées depuis la dernière reconstruction : lues dans le navigateur (le CSV peut avoir quelques minutes de retard).
-PROPOSITIONS_JS = "" if not _ag.PROPOSITIONS_CSV else "<script>\n(() => {\n  const C = " + _json.dumps({
-    "csv": _ag.PROPOSITIONS_CSV, "inscription": _ag.INSCRIPTION or "",
-    "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": _ag.MOIS, "moisLongs": _ag.MOIS_LONGS,
-}, ensure_ascii=False) + ";\n" + (Path(__file__).resolve().parent / "propositions.js").read_text(encoding="utf-8") + "\n})();\n</script>"
+def agenda_js(**opts):
+    """Script commun de l'agenda : masque le passé, ajoute les actions validées, trie, limite ou range par mois."""
+    conf = {"csv": _ag.PROPOSITIONS_CSV, "inscription": _ag.INSCRIPTION or "",
+            "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": _ag.MOIS, "moisLongs": _ag.MOIS_LONGS, **opts}
+    return ("<script>\n(() => {\n  const C = " + _json.dumps(conf, ensure_ascii=False) + ";\n"
+            + (Path(__file__).resolve().parent / "agenda.js").read_text(encoding="utf-8") + "\n})();\n</script>")
+
+
+ACCUEIL_MAX = 5  # rendez-vous affichés sur l'accueil ; les autres sont sur agenda.html
 ABO_WEBCAL = "webcal://glucksmann-ain.github.io/agenda.ics"
 ABO_GOOGLE = "https://calendar.google.com/calendar/render?cid=" + __import__("urllib.parse").parse.quote("webcal://glucksmann-ain.github.io/agenda.ics", safe="")
 
@@ -52,6 +56,7 @@ html = f"""<!DOCTYPE html>
 <style>
   :root {{ --bleu: #283583; --bleu-fonce: #1d2766; --mag: #E6007E; --fond: #eef0f8; --texte: #1c2040; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  [hidden] {{ display: none !important; }}
   body {{ font-family: 'Open Sans', system-ui, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.45; }}
   .cond {{ font-family: 'Anton', 'Arial Narrow', Impact, sans-serif; text-transform: uppercase; font-weight: 400; letter-spacing: .3px; }}
   .wrap {{ max-width: 560px; margin: 0 auto; padding: 0 18px; }}
@@ -89,7 +94,9 @@ html = f"""<!DOCTYPE html>
   .ev .date {{ align-self: flex-start; }}
   .act {{ font-size: 13px; font-weight: 600; color: var(--bleu); text-decoration: none; border: 1.5px solid var(--bleu); border-radius: 999px; padding: 6px 11px; min-height: 36px; display: inline-flex; align-items: center; }}
   .act.ins {{ background: var(--mag); border-color: var(--mag); color: #fff; }}
-  .btn.propose {{ margin-top: 10px; border-left-color: var(--mag); }}
+  .btn.propose, .btn.agenda-plus {{ margin-top: 10px; border-left-color: var(--mag); }}
+  .agenda-vide {{ font-size: 14.5px; color: #474c70; }}
+  .agenda .mois {{ font-size: 20px; margin-top: 10px; }}
   .abo {{ margin-top: 10px; font-size: 13.5px; color: #474c70; }}
   .abo a {{ color: var(--bleu); font-weight: 600; }}
   .vote {{ display: grid; gap: 10px; }}
@@ -144,8 +151,10 @@ html = f"""<!DOCTYPE html>
   <ul class="agenda">
 {events_html}
   </ul>
-{PROPOSER_BTN}
-  <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="{ABO_WEBCAL}">iPhone, Mac, Outlook</a> · <a href="{ABO_GOOGLE}" target="_blank" rel="noopener">Google Agenda</a></p>
+  <p class="agenda-vide" hidden>Pas de rendez-vous prévu pour l’instant : les prochains arrivent bientôt.</p>
+  <a class="btn agenda-plus" href="agenda.html">
+    <span><span class="lbl">Tout l’agenda</span><span class="sub">Le calendrier complet et l’abonnement à votre agenda</span></span><span class="arr">→</span>
+  </a>{PROPOSER_BTN}
 
   <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
   <div class="vote">
@@ -163,18 +172,44 @@ html = f"""<!DOCTYPE html>
 <footer class="wrap">
   <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
-<script>
-{{
-  const now = new Date();
-  for (const li of document.querySelectorAll('.ev[data-fin]')) {{
-    if (new Date(li.dataset.fin) < now) li.remove();
-  }}
-}}
-</script>
-{PROPOSITIONS_JS}
+{agenda_js(limite=ACCUEIL_MAX)}
 </body>
 </html>
 """
+# --- Page « Agenda » : tous les rendez-vous à venir, rangés par mois
+_head = html[:html.index("<header>")]
+_head = _head.replace(html[html.index("<title>"):html.index("</title>") + 8], "<title>Agenda · L’Ain avec Glucksmann · 3e circonscription de l’Ain</title>")
+_head = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="Agenda complet du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain : tous les rendez-vous à venir rangés par mois, inscription, ajout à son agenda, abonnement et proposition d’une action.">', _head)
+_head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Tous les rendez-vous du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain.">', _head)
+_head = _head.replace("</style>", "  .back {{ color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; opacity: .9; }}\n</style>".replace("{{", "{").replace("}}", "}"))
+agenda_page = _head + f"""<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="index.html">← Accueil du comité</a>
+      <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
+    </div>
+    <h1 class="cond"><span class="box w">Agenda</span></h1>
+    <p class="intro">Tous les rendez-vous du comité : inscrivez-vous, ajoutez-les à votre agenda, ou proposez une action près de chez vous.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="agenda">
+{events_html}
+  </ul>
+  <p class="agenda-vide" hidden>Pas de rendez-vous prévu pour l’instant : les prochains arrivent bientôt.</p>{PROPOSER_BTN}
+  <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="{ABO_WEBCAL}">iPhone, Mac, Outlook</a> · <a href="{ABO_GOOGLE}" target="_blank" rel="noopener">Google Agenda</a></p>
+</main>
+
+<footer class="wrap">
+  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+</footer>
+{agenda_js(parMois=True)}
+</body>
+</html>
+"""
+(Path(__file__).resolve().parent.parent / "agenda.html").write_text(agenda_page, encoding="utf-8")
+
 out = (Path(__file__).resolve().parent.parent / "index.html")
 out.write_text(html, encoding="utf-8")
 print(out, len(html))
