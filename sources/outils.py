@@ -23,6 +23,8 @@ RUBRIQUES = [
         "outils": [
             {"fichier": "visuel-tractage-gex-19-decembre.png", "apercu": "apercu-visuel-tractage-gex-19-decembre.jpg",
              "titre": "Tractage au marché de Gex, 19 décembre", "description": "Visuel de l’appel au tractage.", "format": "Image · 1080 × 1350", "jusqu_au": "2026-12-19"},
+            {"fichier": "visuel-tractage-thoiry-20-decembre.png", "apercu": "apercu-visuel-tractage-thoiry-20-decembre.jpg",
+             "titre": "Tractage au marché de Thoiry, 20 décembre", "description": "Visuel de l’appel au tractage.", "format": "Image · 1080 × 1350", "jusqu_au": "2026-12-20"},
             {"fichier": "visuel-au-coin-du-feu-13-janvier.png", "apercu": "apercu-visuel-au-coin-du-feu-13-janvier.jpg",
              "titre": "Au coin du feu, 13 janvier", "description": "Visuel de la soirée débat sur l’IA.", "format": "Image · 1080 × 1350", "jusqu_au": "2027-01-13"},
             {"fichier": "visuel-reunion-14-janvier.png", "apercu": "apercu-visuel-reunion-14-janvier.jpg",
