@@ -16,6 +16,14 @@ EVENEMENTS = [
         "inscription": True,
     },
     {
+        "id": "2026-12-20-tractage-thoiry",
+        "titre": "Tractage au marché de Thoiry",
+        "debut": "2026-12-20T10:30", "fin": "2026-12-20T12:30",
+        "lieu": "Marché de Thoiry, rue Briand Stresemann, 01710 Thoiry",
+        "detail": "10h30 à 12h30 · Marché de Thoiry · avec Martine",
+        "inscription": True,
+    },
+    {
         "id": "2027-01-07-meeting-annemasse",
         "titre": "Meeting de campagne à Annemasse",
         "debut": "2027-01-07T19:00", "fin": "2027-01-07T21:00",
