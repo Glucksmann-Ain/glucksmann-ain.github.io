@@ -24,6 +24,16 @@ CARNET_BTN = "" if not _derniers else f"""
 _spec_ag = _ilu.spec_from_file_location("build_agenda", Path(__file__).resolve().parent / "build_agenda.py")
 _ag = _ilu.module_from_spec(_spec_ag); _spec_ag.loader.exec_module(_ag)
 events_html = _ag.liste_html()
+import json as _json
+PROPOSER_BTN = "" if not _ag.PROPOSER else f"""
+  <a class="btn propose" href="{_html.escape(_ag.PROPOSER)}" target="_blank" rel="noopener">
+    <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez vous ? Proposez-le, on le publie après validation.</span></span><span class="arr">→</span>
+  </a>"""
+# Actions validées publiées depuis la dernière reconstruction : lues dans le navigateur (le CSV peut avoir quelques minutes de retard).
+PROPOSITIONS_JS = "" if not _ag.PROPOSITIONS_CSV else "<script>\n(() => {\n  const C = " + _json.dumps({
+    "csv": _ag.PROPOSITIONS_CSV, "inscription": _ag.INSCRIPTION or "",
+    "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": _ag.MOIS, "moisLongs": _ag.MOIS_LONGS,
+}, ensure_ascii=False) + ";\n" + (Path(__file__).resolve().parent / "propositions.js").read_text(encoding="utf-8") + "\n})();\n</script>"
 ABO_WEBCAL = "webcal://glucksmann-ain.github.io/agenda.ics"
 ABO_GOOGLE = "https://calendar.google.com/calendar/render?cid=" + __import__("urllib.parse").parse.quote("webcal://glucksmann-ain.github.io/agenda.ics", safe="")
 
@@ -79,6 +89,7 @@ html = f"""<!DOCTYPE html>
   .ev .date {{ align-self: flex-start; }}
   .act {{ font-size: 13px; font-weight: 600; color: var(--bleu); text-decoration: none; border: 1.5px solid var(--bleu); border-radius: 999px; padding: 6px 11px; min-height: 36px; display: inline-flex; align-items: center; }}
   .act.ins {{ background: var(--mag); border-color: var(--mag); color: #fff; }}
+  .btn.propose {{ margin-top: 10px; border-left-color: var(--mag); }}
   .abo {{ margin-top: 10px; font-size: 13.5px; color: #474c70; }}
   .abo a {{ color: var(--bleu); font-weight: 600; }}
   .vote {{ display: grid; gap: 10px; }}
@@ -133,6 +144,7 @@ html = f"""<!DOCTYPE html>
   <ul class="agenda">
 {events_html}
   </ul>
+{PROPOSER_BTN}
   <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="{ABO_WEBCAL}">iPhone, Mac, Outlook</a> · <a href="{ABO_GOOGLE}" target="_blank" rel="noopener">Google Agenda</a></p>
 
   <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
@@ -159,6 +171,7 @@ html = f"""<!DOCTYPE html>
   }}
 }}
 </script>
+{PROPOSITIONS_JS}
 </body>
 </html>
 """

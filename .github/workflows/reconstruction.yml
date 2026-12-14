@@ -1,0 +1,30 @@
+# Reconstruit le site chaque nuit pour intégrer les actions proposées et validées
+# (fichiers d'agenda .ics, agenda.ics, accueil), puis publie si quelque chose a changé.
+name: Reconstruction de nuit
+on:
+  schedule:
+    - cron: "17 2 * * *"   # vers 3h-4h, heure de Paris
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconstruire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reconstruire
+        run: |
+          cd sources
+          python3 build_programme.py && python3 build_carnet.py && python3 build_outils.py && python3 build_comparatifs.py && python3 build_quiz.py && python3 build_site.py
+      - name: Publier si changement
+        run: |
+          # L'horodatage DTSTAMP des .ics change à chaque fois : on l'ignore pour décider s'il y a du nouveau.
+          if git diff -I '^DTSTAMP' --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git config user.name "Reconstruction de nuit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Reconstruction de nuit : actions proposées et validées"
+          git push
