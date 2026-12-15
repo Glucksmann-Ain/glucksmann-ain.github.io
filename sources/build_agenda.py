@@ -18,8 +18,9 @@ INSCRIPTION = "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_
 # Actions proposées par les militants : formulaire « Proposer une action » et onglet « Publié » de son classeur
 # (seulement les lignes au statut « publié », sans nom de famille ni téléphone), publié sur le web en CSV.
 # None = pas encore en place (pas de bouton, pas de lecture).
-PROPOSER = None
-PROPOSITIONS_CSV = os.environ.get("PROPOSITIONS_CSV") or None
+PROPOSER = "https://docs.google.com/forms/d/e/1FAIpQLSfOMztw_Odw-VId3xr0hWK4m4oyTNH2B1p_-rEbeFe7Gsd85w/viewform"
+PROPOSITIONS_CSV = (os.environ.get("PROPOSITIONS_CSV") or
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6FbAFgh-QtfWlN3dIula2uuwjxs2hYy4ewIBETOYnEOtGRRRogyOkmMnBjMeTx3_BeH5idTATfDRL/pub?gid=1885783883&single=true&output=csv")
 MOIS_LONGS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 

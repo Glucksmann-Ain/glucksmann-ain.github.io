@@ -43,6 +43,7 @@
   .sh.wa { background: var(--bleu); color: #fff; }
   .empty { background: #fff; border-radius: 10px; padding: 18px; text-align: center; color: var(--gris); }
   .cta { margin-top: 10px; background: var(--bleu); color: #fff; border-radius: 10px; padding: 18px; text-align: center; }
+  .cta-sub { font-size: 14px; opacity: .92; margin-top: 6px; }
   .cta a { display: inline-block; margin-top: 10px; background: var(--mag); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
   footer { padding: 20px 0 34px; font-size: 12.5px; color: var(--gris); text-align: center; }
   footer a { color: var(--bleu); }
@@ -62,7 +63,7 @@
 </header>
 
 <main class="wrap">
-<article class="billet" id="meeting-6-decembre">
+<article class="billet" id="meeting-6-decembre" data-date="2026-12-06">
   <p class="when">6 décembre 2026 · Paris Event Center, La Villette (Paris)</p>
   <h2>Ce que je retiens du meeting du 6 décembre</h2>
   <p class="by">Par Aurélien Monchambert</p>
@@ -73,9 +74,11 @@
     <button class="sh cp" type="button" data-url="https://glucksmann-ain.github.io/carnet.html#meeting-6-decembre">Copier le lien</button>
   </div>
 </article>
+<p class="empty" hidden>Le premier billet arrive très bientôt.</p>
   <div class="cta">
-    <p class="cond">Vous voulez écrire le prochain billet ?</p>
-    <a href="https://chat.whatsapp.com/IkdJdXM7Jdf91Dgv9JWmrN" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a>
+    <p class="cond">Tu veux écrire le prochain billet ?</p>
+    <p class="cta-sub">Raconte un tractage, une réunion, une rencontre. Ton billet est publié après relecture par Martin ou Aurélien : il n’apparaît pas tout de suite.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXQwr2sXqY_eBVgo6H-ewizzfqQtka1iHRr3-JMQXsAfQWUg/viewform" target="_blank" rel="noopener">Proposer un billet</a>
   </div>
 </main>
 
@@ -83,14 +86,108 @@
   <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
 <script>
-{
+(() => {
+  const C = {"csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTqGJqT0HjSWiVKRBwsCz0upHNhUP61zVXpe8iTyonxY9DsiCEl65YiAm2UPeuI2jNSN0rwdiLOQOrp/pub?gid=241330024&single=true&output=csv", "site": "https://glucksmann-ain.github.io", "mois": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]};
+// Carnet de campagne : ajoute les billets proposés par les militants et validés (onglet « Publié » du classeur
+// « Proposer un billet pour le carnet (réponses) », publié sur le web en CSV, si C.csv), puis range tous les
+// billets du plus récent au plus ancien. Tout le texte passe par textContent (jamais innerHTML).
+const norm = t => (t || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const slug = t => norm(t).replace(/ /g, '-').slice(0, 50).replace(/^-+|-+$/g, '');
+function parseCSV(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+const pad = n => String(n).padStart(2, '0');
+function laDate(t) {
+  let m = (t || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return `${m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  m = (t || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+}
+function dateFr(iso) {
+  const [a, m, j] = iso.split('-').map(Number);
+  return `${j}${j === 1 ? 'er' : ''} ${C.mois[m - 1]} ${a}`;
+}
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function billet(b) {
+  const a = el('article', 'billet');
+  a.id = b.id; a.dataset.date = b.date;
+  a.append(el('p', 'when', dateFr(b.date) + (b.commune ? ' · ' + b.commune : '')));
+  a.append(el('h2', null, b.titre));
+  a.append(el('p', 'by', 'Par ' + b.signature));
+  const txt = el('div', 'txt');
+  for (const p of b.recit.split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean)) txt.append(el('p', null, p));
+  a.append(txt);
+  const url = C.site + '/carnet.html#' + b.id;
+  const share = el('div', 'share');
+  const wa = el('a', 'sh wa', 'Partager sur WhatsApp');
+  wa.href = 'https://wa.me/?text=' + encodeURIComponent(b.titre + ' – ' + url); wa.target = '_blank'; wa.rel = 'noopener';
+  const cp = el('button', 'sh cp', 'Copier le lien'); cp.type = 'button'; cp.dataset.url = url;
+  share.append(wa, cp); a.append(share);
+  return a;
+}
+
+function ranger() {
+  const main = document.querySelector('main');
+  const cta = main.querySelector('.cta');
+  const tous = [...main.querySelectorAll('article.billet')].sort((x, y) => (y.dataset.date || '').localeCompare(x.dataset.date || ''));
+  for (const a of tous) main.insertBefore(a, cta);
+  const vide = main.querySelector('.empty');
+  if (vide) vide.hidden = tous.length > 0;
+}
+
+function copier() {
   for (const b of document.querySelectorAll('.cp')) {
+    if (b.dataset.pret) continue;
+    b.dataset.pret = '1';
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = 'Lien copié'; }
       catch (e) { b.textContent = b.dataset.url; }
     });
   }
 }
+
+async function charger() {
+  copier();
+  if (!C.csv) return;
+  try {
+    const r = await fetch(C.csv, { cache: 'no-store' });
+    if (!r.ok) return;
+    const [tete, ...lignes] = parseCSV(await r.text());
+    const col = nom => tete.findIndex(h => norm(h).startsWith(nom));
+    const i = { h: col('horodateur'), titre: col('titre'), recit: col('ton recit'), date: col('date'),
+                commune: col('commune'), signature: col('signature') };
+    const deja = new Set([...document.querySelectorAll('article.billet')].map(a => a.id));
+    const main = document.querySelector('main');
+    for (const l of lignes) {
+      const titre = (l[i.titre] || '').trim(), recit = (l[i.recit] || '').trim(), signature = (l[i.signature] || '').trim();
+      if (!titre || !recit || !signature) continue;
+      const date = laDate(l[i.date]) || laDate(l[i.h]);
+      if (!date) continue;
+      let id = 'billet-' + (slug(titre) || 'sans-titre');
+      if (deja.has(id)) id += '-' + date;
+      if (deja.has(id)) continue;
+      deja.add(id);
+      main.append(billet({ id, date, titre, recit, signature, commune: (l[i.commune] || '').trim() }));
+    }
+    ranger();
+    copier();
+    if (location.hash) { const cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (cible) cible.scrollIntoView(); }
+  } catch (e) { /* le carnet reste affiché avec ses billets fixes */ }
+}
+charger();
+
+})();
 </script>
 <style>
 .vers-accueil { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;

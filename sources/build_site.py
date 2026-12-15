@@ -27,7 +27,7 @@ events_html = _ag.liste_html()
 import json as _json, re
 PROPOSER_BTN = "" if not _ag.PROPOSER else f"""
   <a class="btn propose" href="{_html.escape(_ag.PROPOSER)}" target="_blank" rel="noopener">
-    <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez vous ? Proposez-le, on le publie après validation.</span></span><span class="arr">→</span>
+    <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez toi ? Propose-le : il est publié après validation par Martin ou Aurélien, pas tout de suite.</span></span><span class="arr">→</span>
   </a>"""
 def agenda_js(**opts):
     """Script commun de l'agenda : masque le passé, ajoute les actions validées, trie, limite ou range par mois."""

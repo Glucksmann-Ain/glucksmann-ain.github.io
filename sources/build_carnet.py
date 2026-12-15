@@ -3,7 +3,7 @@
 python3 build_carnet.py              -> billets publiés seulement
 python3 build_carnet.py --brouillons -> inclut les brouillons (aperçu local, ne pas pousser)
 """
-import base64, html, importlib.util, sys, urllib.parse
+import base64, html, importlib.util, json, os, sys, urllib.parse
 from datetime import date
 from pathlib import Path
 import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); from accueil import bouton_accueil
@@ -12,6 +12,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = "https://glucksmann-ain.github.io"
 WHATSAPP = "https://chat.whatsapp.com/IkdJdXM7Jdf91Dgv9JWmrN"
+# Billets proposés par les militants : formulaire « Proposer un billet pour le carnet de campagne » (bouton en bas de
+# page) et onglet « Publié » de son classeur (lignes au statut « publié », sans nom ni téléphone), publié sur le web en
+# CSV et lu directement par la page (carnet.js). Les photos se récupèrent par WhatsApp et s'ajoutent dans carnet.py.
+PROPOSER_BILLET = "https://docs.google.com/forms/d/e/1FAIpQLSfXQwr2sXqY_eBVgo6H-ewizzfqQtka1iHRr3-JMQXsAfQWUg/viewform"
+BILLETS_CSV = (os.environ.get("BILLETS_CSV") or
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vTqGJqT0HjSWiVKRBwsCz0upHNhUP61zVXpe8iTyonxY9DsiCEl65YiAm2UPeuI2jNSN0rwdiLOQOrp/pub?gid=241330024&single=true&output=csv")
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
@@ -47,7 +53,7 @@ def article(b):
     )
     corps = "".join(f"<p>{p}</p>" for p in b["corps"])
     brouillon = '<p class="draft">Brouillon, non publié</p>' if b.get("brouillon") else ""
-    return f"""<article class="billet" id="{e(b['slug'])}">
+    return f"""<article class="billet" id="{e(b['slug'])}" data-date="{e(b['date'])}">
   {brouillon}<p class="when">{date_fr(b['date'])}{lieu}</p>
   <h2>{e(b['titre'])}</h2>
   <p class="by">Par {e(b['auteur'])}</p>
@@ -62,8 +68,11 @@ def article(b):
 
 def construire(avec_brouillons=False):
     logo_b64 = base64.b64encode((HERE / "logo.png").read_bytes()).decode()
+    conf = {"csv": BILLETS_CSV, "site": SITE, "mois": MOIS}
+    script = ("<script>\n(() => {\n  const C = " + json.dumps(conf, ensure_ascii=False) + ";\n"
+              + (HERE / "carnet.js").read_text(encoding="utf-8") + "\n})();\n</script>")
     bs = billets(avec_brouillons)
-    articles = "\n".join(article(b) for b in bs) or '<p class="empty">Le premier billet arrive très bientôt.</p>'
+    articles = "\n".join(article(b) for b in bs) + ('\n<p class="empty"' + (" hidden" if bs else "") + ">Le premier billet arrive très bientôt.</p>")
     page = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -109,6 +118,7 @@ def construire(avec_brouillons=False):
   .sh.wa {{ background: var(--bleu); color: #fff; }}
   .empty {{ background: #fff; border-radius: 10px; padding: 18px; text-align: center; color: var(--gris); }}
   .cta {{ margin-top: 10px; background: var(--bleu); color: #fff; border-radius: 10px; padding: 18px; text-align: center; }}
+  .cta-sub {{ font-size: 14px; opacity: .92; margin-top: 6px; }}
   .cta a {{ display: inline-block; margin-top: 10px; background: var(--mag); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; }}
   footer {{ padding: 20px 0 34px; font-size: 12.5px; color: var(--gris); text-align: center; }}
   footer a {{ color: var(--bleu); }}
@@ -130,24 +140,16 @@ def construire(avec_brouillons=False):
 <main class="wrap">
 {articles}
   <div class="cta">
-    <p class="cond">Vous voulez écrire le prochain billet ?</p>
-    <a href="{WHATSAPP}" target="_blank" rel="noopener">Rejoindre le groupe WhatsApp</a>
+    <p class="cond">Tu veux écrire le prochain billet ?</p>
+    <p class="cta-sub">Raconte un tractage, une réunion, une rencontre. Ton billet est publié après relecture par Martin ou Aurélien : il n’apparaît pas tout de suite.</p>
+    <a href="{html.escape(PROPOSER_BILLET)}" target="_blank" rel="noopener">Proposer un billet</a>
   </div>
 </main>
 
 <footer class="wrap">
   <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
-<script>
-{{
-  for (const b of document.querySelectorAll('.cp')) {{
-    b.addEventListener('click', async () => {{
-      try {{ await navigator.clipboard.writeText(b.dataset.url); b.textContent = 'Lien copié'; }}
-      catch (e) {{ b.textContent = b.dataset.url; }}
-    }});
-  }}
-}}
-</script>
+{script}
 </body>
 </html>
 """

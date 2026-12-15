@@ -5,7 +5,10 @@ Chaque formulaire est validé champ par champ par Aurélien avant d'être créé
 « Statut » ajoutée à la main : seules les lignes au statut « publié » apparaissent sur le site, après validation
 par Aurélien ou Martin.
 
-## « Proposer une action » (champs validés le 15 décembre 2026, formulaire à créer)
+## « Proposer une action » (champs validés le 15 décembre 2026, créé le 15 décembre)
+
+Formulaire : https://docs.google.com/forms/d/1oP2MO73iiMoEo7QPGotNCvVv08pz5RnETeMLa2yEWEU/edit
+Classeur : https://docs.google.com/spreadsheets/d/17DhjPGE8m0Mf0YBYWQvwML7DMWPUbJrIZdWDDPCuqe0/edit
 
 Texte d'introduction : « Propose une action près de chez toi. Elle apparaîtra sur le site après validation par
 Martin ou Aurélien, en général dans les jours qui suivent : elle ne s'affiche pas immédiatement. »
@@ -32,7 +35,10 @@ Après création : mettre le lien dans `PROPOSER`, créer l'onglet « Publié »
 ni téléphone), le publier sur le web en CSV et mettre ce lien dans `PROPOSITIONS_CSV`.
 
 ## « Proposer un billet pour le carnet de campagne » (champs à valider)
-(champs validés le 15 décembre 2026, formulaire à créer)
+(champs validés le 15 décembre 2026, créé le 15 décembre)
+
+Formulaire : https://docs.google.com/forms/d/1_hryXGsC8z-D2uaCElVMnVB67Y9saIUwUAsGdISCxMU/edit
+Classeur : https://docs.google.com/spreadsheets/d/1itzfflChPdLmlbZOcIbqWXS8Ah9buh8yU5vKD4HP7ak/edit
 
 Même texte d'introduction et même message de confirmation que pour les actions (relecture par Martin ou Aurélien,
 pas d'affichage immédiat). Les billets au statut « publié » s'affichent sur la page du carnet ; les photos sont
@@ -51,3 +57,13 @@ récupérées par WhatsApp et ajoutées ensuite par Aurélien ou Martin (avec le
 11. « J'accepte que mon billet soit publié sous ma signature, après une relecture qui peut l'ajuster légèrement ;
     toute modification importante me sera soumise »
 12. Consentement sur l'usage des données
+
+## Comment ils ont été créés
+
+Par un script Apps Script du compte d'Aurélien, « Formulaires du site L'Ain avec Glucksmann ». Dans chaque
+classeur : colonne « Statut » (à relire / publié / refusé) et onglet « Publié » = formule FILTER des colonnes publiques
+sur Statut = « publié », en colonnes entières (`'Réponses au formulaire 1'!B:K`, pas `B2:K` : Google Forms insère
+chaque réponse comme une ligne et décalerait la plage), séparateurs « ; » (classeurs en paramètres régionaux français).
+Seul l'onglet « Publié » est publié sur le web en CSV ; les onglets de réponses (noms, téléphones) restent privés.
+
+Liens CSV publiés : actions `PROPOSITIONS_CSV` (`build_agenda.py`), billets `BILLETS_CSV` (`build_carnet.py`).

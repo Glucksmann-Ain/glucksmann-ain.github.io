@@ -144,6 +144,9 @@
   <a class="btn agenda-plus" href="agenda.html">
     <span><span class="lbl">Tout l’agenda</span><span class="sub">Le calendrier complet et l’abonnement à votre agenda</span></span><span class="arr">→</span>
   </a>
+  <a class="btn propose" href="https://docs.google.com/forms/d/e/1FAIpQLSfOMztw_Odw-VId3xr0hWK4m4oyTNH2B1p_-rEbeFe7Gsd85w/viewform" target="_blank" rel="noopener">
+    <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez toi ? Propose-le : il est publié après validation par Martin ou Aurélien, pas tout de suite.</span></span><span class="arr">→</span>
+  </a>
 
   <h2 class="cond"><span class="box m">Pour voter en 2027</span></h2>
   <div class="vote">
@@ -163,7 +166,7 @@
 </footer>
 <script>
 (() => {
-  const C = {"csv": null, "inscription": "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_8GqlzMnl5WjwIMIxzHIUNwxtA/viewform?usp=pp_url&entry.1520978998={id}", "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], "moisLongs": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "limite": 5};
+  const C = {"csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6FbAFgh-QtfWlN3dIula2uuwjxs2hYy4ewIBETOYnEOtGRRRogyOkmMnBjMeTx3_BeH5idTATfDRL/pub?gid=1885783883&single=true&output=csv", "inscription": "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_8GqlzMnl5WjwIMIxzHIUNwxtA/viewform?usp=pp_url&entry.1520978998={id}", "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], "moisLongs": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "limite": 5};
 // Agenda (accueil et page agenda) : masque les rendez-vous passés, ajoute les actions proposées et validées
 // (onglet « Publié » du classeur des propositions, si C.csv), trie, puis limite à C.limite (accueil) ou range par mois.
 // Même lecture des colonnes que build_agenda.py ; tout le texte passe par textContent (jamais innerHTML).

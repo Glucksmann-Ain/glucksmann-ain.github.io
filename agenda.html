@@ -113,6 +113,9 @@
       </li>
   </ul>
   <p class="agenda-vide" hidden>Pas de rendez-vous prévu pour l’instant : les prochains arrivent bientôt.</p>
+  <a class="btn propose" href="https://docs.google.com/forms/d/e/1FAIpQLSfOMztw_Odw-VId3xr0hWK4m4oyTNH2B1p_-rEbeFe7Gsd85w/viewform" target="_blank" rel="noopener">
+    <span><span class="lbl">Proposer une action</span><span class="sub">Un tractage, une réunion, un « Au coin du feu » près de chez toi ? Propose-le : il est publié après validation par Martin ou Aurélien, pas tout de suite.</span></span><span class="arr">→</span>
+  </a>
   <p class="abo">Tous les rendez-vous dans votre agenda, mis à jour automatiquement : <a href="webcal://glucksmann-ain.github.io/agenda.ics">iPhone, Mac, Outlook</a> · <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fglucksmann-ain.github.io%2Fagenda.ics" target="_blank" rel="noopener">Google Agenda</a></p>
 </main>
 
@@ -121,7 +124,7 @@
 </footer>
 <script>
 (() => {
-  const C = {"csv": null, "inscription": "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_8GqlzMnl5WjwIMIxzHIUNwxtA/viewform?usp=pp_url&entry.1520978998={id}", "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], "moisLongs": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "parMois": true};
+  const C = {"csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6FbAFgh-QtfWlN3dIula2uuwjxs2hYy4ewIBETOYnEOtGRRRogyOkmMnBjMeTx3_BeH5idTATfDRL/pub?gid=1885783883&single=true&output=csv", "inscription": "https://docs.google.com/forms/d/e/1FAIpQLScbOFkrZ2X6pKB0fBgw4TmC_8GqlzMnl5WjwIMIxzHIUNwxtA/viewform?usp=pp_url&entry.1520978998={id}", "jours": ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."], "mois": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."], "moisLongs": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "parMois": true};
 // Agenda (accueil et page agenda) : masque les rendez-vous passés, ajoute les actions proposées et validées
 // (onglet « Publié » du classeur des propositions, si C.csv), trie, puis limite à C.limite (accueil) ou range par mois.
 // Même lecture des colonnes que build_agenda.py ; tout le texte passe par textContent (jamais innerHTML).
