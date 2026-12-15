@@ -1,6 +1,6 @@
 # Consignes pour mettre à jour ce site
 
-Site statique du comité de soutien à Raphaël Glucksmann (3e circonscription de l'Ain), publié par GitHub Pages à l'adresse https://glucksmann-ain.github.io depuis la branche `main`.
+Site statique des comités de soutien à Raphaël Glucksmann dans l'Ain (tout le département ; au départ, la 3e circonscription), publié par GitHub Pages à l'adresse https://glucksmann-ain.github.io depuis la branche `main`.
 
 
 ## Administration partagée

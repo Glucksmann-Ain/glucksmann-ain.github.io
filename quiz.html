@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Bataille de France · le grand quiz des militants</title>
 <meta name="claude:search" content="Quiz militant « La Bataille de France » sur le programme de Raphaël Glucksmann : questions tirées au hasard, trois vies en forme de cocardes, séries qui multiplient les points et grades de Recrue à Général. Style d'affiche des années 1940, papier crème et bleu-blanc-rouge passé.">
-<meta name="description" content="Le grand quiz des militants du comité Glucksmann 2027 de l'Ain : trois vies, des séries, des grades.">
+<meta name="description" content="Le grand quiz des militants Glucksmann 2027 de l'Ain : trois vies, des séries, des grades.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alfa-slab-one@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-franklin@5/400.css">
@@ -55,7 +55,7 @@ body { font: 17px/1.5 'Libre Franklin', Arial, sans-serif; color: var(--encre); 
 </style>
 <main class="wrap">
 <section id="accueil">
-  <p class="surtitre tape">Comité de soutien Glucksmann 2027 · 3e circonscription de l’Ain</p>
+  <p class="surtitre tape">L’Ain avec Glucksmann</p>
   <h1 class="titre">LA BATAILLE<br>DE FRANCE</h1>
   <p class="sous tape">Le grand quiz des militants</p>
   <svg viewBox="0 0 400 260" aria-hidden="true" class="affiche-svg">
@@ -197,7 +197,7 @@ body { font: 17px/1.5 'Libre Franklin', Arial, sans-serif; color: var(--encre); 
     <button class="btn rouge" id="rejouer">REJOUER</button>
     <a class="btn creme" id="partager" target="_blank" rel="noopener">Partager sur WhatsApp</a>
   </div>
-  <a class="lien" href="index.html">← Retour au site du comité</a>
+  <a class="lien" href="index.html">← Retour à l’accueil du site</a>
 </section>
 </main>
 
@@ -379,7 +379,7 @@ function terminer() {
   const ancien = lireRecord();
   if (S.score > ancien) ecrireRecord(S.score);
   $('f-record').textContent = S.score > ancien && ancien ? 'Nouveau record !' : (ancien ? 'Ton record : ' + Math.max(ancien, S.score) + ' points' : '');
-  const txt = 'J’ai fait ' + S.score + ' points au quiz « La Bataille de France » du comité Glucksmann de l’Ain. Grade : ' + g + '. À toi de jouer : https://glucksmann-ain.github.io/quiz.html';
+  const txt = 'J’ai fait ' + S.score + ' points au quiz « La Bataille de France » (L’Ain avec Glucksmann). Grade : ' + g + '. À toi de jouer : https://glucksmann-ain.github.io/quiz.html';
   $('partager').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
   $('pseudo').value = lirePseudo(); $('etat').textContent = ''; $('etat').className = 'etat';
   chargerClassement();

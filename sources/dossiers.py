@@ -228,7 +228,7 @@ DOSSIERS.update({
             + a("Vie publique", "https://www.vie-publique.fr/fiches/19494-le-recours-larticle-493-de-la-constitution") + ").",
         ],
         "local": [
-            "Aux législatives de 2024, 65 % des électeurs de notre circonscription ont voté au second tour, moins que la moyenne nationale (67 %) ("
+            "Aux législatives de 2024, 65 % des électeurs de la 3e circonscription de l’Ain ont voté au second tour, moins que la moyenne nationale (67 %) ("
             + a("Datan", "https://datan.fr/deputes/ain-01/depute_olga-givernet") + ").",
         ],
         "proposition": [

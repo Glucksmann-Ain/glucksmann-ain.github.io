@@ -7,14 +7,14 @@ X-WR-CALNAME:Réunion de campagne
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
 UID:2027-01-14-reunion-campagne@glucksmann-ain.github.io
-DTSTAMP:20261214T112052Z
+DTSTAMP:20261215T162912Z
 DTSTART:20270114T180000Z
 DTEND:20270114T203000Z
 SUMMARY:Réunion de campagne
 LOCATION:Salle Jean Monnet\, Saint-Genis-Pouilly
 DESCRIPTION:19h · Salle Jean Monnet\, Saint-Genis-Pouilly · militants et 
- sympathisants · buffet canadien\nComité de soutien Glucksmann 2027 – 3
- e circonscription de l’Ain : https://glucksmann-ain.github.io
+ sympathisants · buffet canadien\nComités de soutien Glucksmann 2027 de l
+ ’Ain : https://glucksmann-ain.github.io
 URL:https://glucksmann-ain.github.io/
 END:VEVENT
 END:VCALENDAR

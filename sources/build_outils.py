@@ -61,8 +61,8 @@ def construire():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boîte à outils · Glucksmann 2027 · 3e circonscription de l’Ain</title>
-<meta name="claude:search" content="Boîte à outils du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain : tract, livret de programme, discours, fiche pour le tractage et visuels à télécharger, à envoyer sur WhatsApp ou à copier en lien. Page bleu nuit et magenta, façon kit militant.">
+<title>Boîte à outils · Glucksmann 2027 · L’Ain avec Glucksmann</title>
+<meta name="claude:search" content="Boîte à outils des comités de soutien à Raphaël Glucksmann dans l’Ain : tract, livret de programme, discours, fiche pour le tractage et visuels à télécharger, à envoyer sur WhatsApp ou à copier en lien. Page bleu nuit et magenta, façon kit militant.">
 <meta name="description" content="Tracts, livret, discours, fiches et visuels de la campagne à télécharger et partager.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/400.css">
@@ -107,7 +107,7 @@ def construire():
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Accueil du comité</a>
+      <a class="back" href="index.html">← Accueil</a>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
     <h1 class="cond"><span class="box w">Boîte</span> <span class="box m">à outils</span></h1>
@@ -120,7 +120,7 @@ def construire():
 </main>
 
 <footer class="wrap">
-  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+  <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
 <script>
 {{

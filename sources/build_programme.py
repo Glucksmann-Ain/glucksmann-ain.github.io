@@ -40,7 +40,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le programme en {n} propositions · Glucksmann 2027 · 3e circonscription de l’Ain</title>
+<title>Le programme en {n} propositions · Glucksmann 2027 · L’Ain avec Glucksmann</title>
 <meta name="claude:search" content="Annuaire des propositions du programme de Raphaël Glucksmann pour 2027, classées par thème, avec recherche et filtre des 100 premiers jours. Chaque thème s’ouvre sur un Décryptage local : contexte national, contexte local, proposition et impact chez nous, avec les sources. Page bleu nuit et magenta, façon catalogue de programme électoral.">
 <meta name="description" content="Les propositions de Raphaël Glucksmann, classées par thème, avec recherche : pouvoir d’achat, transports, énergie, Europe, institutions…">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
@@ -119,11 +119,11 @@ html = f"""<!DOCTYPE html>
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Accueil du comité</a>
+      <a class="back" href="index.html">← Accueil</a>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
     <h1 class="cond">Le programme <span class="pk">en {n} propositions</span></h1>
-    <div class="cond tags"><span class="box m">3ème circonscription</span><span class="box w">de l’Ain</span></div>
+    <div class="cond tags"><span class="box m">Les 5 circonscriptions</span><span class="box w">de l’Ain</span></div>
     <p class="intro">Les propositions de Raphaël Glucksmann publiées au 13 décembre 2026, classées par thème. Le programme complet sera présenté dans les prochaines semaines.</p>
   </div>
 </header>

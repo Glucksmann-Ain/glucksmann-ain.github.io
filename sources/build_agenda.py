@@ -141,7 +141,7 @@ def _utc(dt):
 
 
 def vevent(e, stamp):
-    desc = f"{e['detail']}\nComité de soutien Glucksmann 2027 – 3e circonscription de l’Ain : {SITE}"
+    desc = f"{e['detail']}\nComités de soutien Glucksmann 2027 de l’Ain : {SITE}"
     lines = ["BEGIN:VEVENT", f"UID:{e['id']}@glucksmann-ain.github.io", f"DTSTAMP:{stamp}"]
     if "jour" in e:
         d = _jour(e)

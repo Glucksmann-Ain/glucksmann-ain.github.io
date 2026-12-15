@@ -320,7 +320,7 @@ COMPARATIFS = {
         "question": "Quelle Europe, quelle défense et quelle démocratie ?",
         "chez_nous": [
             ("116 200", "frontaliers travaillent à Genève, dont 19 % vivent dans l'Ain : leur droit repose sur la libre circulation.", "OCSTAT, via Econostrum", "https://econostrum.info/suisse/frontaliers-geneve-faible-hausse/"),
-            ("65 %", "des électeurs de notre circonscription ont voté au second tour des législatives de 2024, contre 67 % en France.", "Datan", "https://datan.fr/deputes/ain-01/depute_olga-givernet"),
+            ("65 %", "des électeurs de la 3e circonscription de l’Ain ont voté au second tour des législatives de 2024, contre 67 % en France.", "Datan", "https://datan.fr/deputes/ain-01/depute_olga-givernet"),
             ("23 fois", "le 49.3 a été utilisé entre 2022 et 2023.", "Vie publique", "https://www.vie-publique.fr/fiches/19494-le-recours-larticle-493-de-la-constitution"),
         ],
         "coup_d_oeil": [

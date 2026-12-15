@@ -69,9 +69,9 @@ def construire(avec_brouillons=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carnet de campagne · Glucksmann 2027 · 3e circonscription de l’Ain</title>
-<meta name="claude:search" content="Carnet de campagne du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain : récits de meetings, tractages et réunions, écrits par les militants, avec photos et lien de partage pour chaque billet. Page bleu nuit et magenta, façon blog de campagne.">
-<meta name="description" content="Récits de campagne du comité de soutien Glucksmann 2027 du Pays de Gex et du Pays bellegardien.">
+<title>Carnet de campagne · Glucksmann 2027 · L’Ain avec Glucksmann</title>
+<meta name="claude:search" content="Carnet de campagne des comités de soutien à Raphaël Glucksmann dans l’Ain : récits de meetings, tractages et réunions, écrits par les militants, avec photos et lien de partage pour chaque billet. Page bleu nuit et magenta, façon blog de campagne.">
+<meta name="description" content="Récits de campagne des comités de soutien Glucksmann 2027 de l’Ain.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/600.css">
@@ -119,11 +119,11 @@ def construire(avec_brouillons=False):
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Accueil du comité</a>
+      <a class="back" href="index.html">← Accueil</a>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
     <h1 class="cond"><span class="box w">Carnet</span> <span class="box m">de campagne</span></h1>
-    <p class="intro">Meetings, tractages, réunions : la campagne racontée par celles et ceux qui la font, dans le Pays de Gex et le Pays bellegardien.</p>
+    <p class="intro">Meetings, tractages, réunions : la campagne racontée par celles et ceux qui la font, partout dans l’Ain.</p>
   </div>
 </header>
 
@@ -136,7 +136,7 @@ def construire(avec_brouillons=False):
 </main>
 
 <footer class="wrap">
-  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+  <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="https://glucks2027.fr">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
 <script>
 {{

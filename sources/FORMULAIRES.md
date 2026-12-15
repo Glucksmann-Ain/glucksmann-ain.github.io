@@ -32,3 +32,22 @@ Après création : mettre le lien dans `PROPOSER`, créer l'onglet « Publié »
 ni téléphone), le publier sur le web en CSV et mettre ce lien dans `PROPOSITIONS_CSV`.
 
 ## « Proposer un billet pour le carnet de campagne » (champs à valider)
+(champs validés le 15 décembre 2026, formulaire à créer)
+
+Même texte d'introduction et même message de confirmation que pour les actions (relecture par Martin ou Aurélien,
+pas d'affichage immédiat). Les billets au statut « publié » s'affichent sur la page du carnet ; les photos sont
+récupérées par WhatsApp et ajoutées ensuite par Aurélien ou Martin (avec leur Claude).
+
+1. Titre du billet
+2. Ton récit, en quelques paragraphes (consigne : propos positif, jamais construit contre un autre responsable politique)
+3. Date de l'événement raconté (facultatif)
+4. Commune (facultatif)
+5. Circonscription : 1re, 2e, 3e, 4e, 5e, je ne sais pas
+6. Signature affichée sous le titre (ex. : « Marie D., militante à Gex »)
+7. Nom complet (non publié)
+8. Téléphone (non publié)
+9. As-tu des photos ? Oui / non (pas de dépôt de fichier : il exigerait un compte Google)
+10. « Les personnes reconnaissables sur mes photos sont d'accord pour être publiées »
+11. « J'accepte que mon billet soit publié sous ma signature, après une relecture qui peut l'ajuster légèrement ;
+    toute modification importante me sera soumise »
+12. Consentement sur l'usage des données

@@ -1,4 +1,4 @@
-"""One-page site of the 3e circo support committee, in Martin's charter. Self-contained except fonts (jsDelivr)."""
+"""One-page site of the Ain support committees (whole département), in Martin's charter. Self-contained except fonts (jsDelivr)."""
 import base64
 from pathlib import Path
 
@@ -46,9 +46,9 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L’Ain avec Glucksmann · Comité de soutien de la 3e circonscription de l’Ain</title>
-<meta name="claude:search" content="Page d’accueil du comité de soutien à Raphaël Glucksmann pour la présidentielle 2027 dans la 3e circonscription de l’Ain. On y rejoint le groupe WhatsApp, on s’inscrit pour s’engager, on consulte l’agenda des actions et les liens pour voter. Mise en page bleu nuit et magenta, façon page de liens de campagne.">
-<meta name="description" content="Comité de soutien local à Raphaël Glucksmann dans la 3e circonscription de l’Ain : rejoindre le groupe, s’engager, les prochains rendez-vous.">
+<title>L’Ain avec Glucksmann · Les comités de soutien à Raphaël Glucksmann dans l’Ain</title>
+<meta name="claude:search" content="Page d’accueil des comités de soutien à Raphaël Glucksmann pour la présidentielle 2027 dans l’Ain. On y rejoint le groupe WhatsApp, on s’inscrit pour s’engager, on consulte l’agenda des actions et les liens pour voter. Mise en page bleu nuit et magenta, façon page de liens de campagne.">
+<meta name="description" content="Comités de soutien locaux à Raphaël Glucksmann dans l’Ain : rejoindre le groupe, s’engager, les prochains rendez-vous.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@5/600.css">
@@ -113,19 +113,19 @@ html = f"""<!DOCTYPE html>
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="cond kicker"><span class="box w">Comité de soutien</span></div>
+      <div class="cond kicker"><span class="box w">Comités de soutien</span></div>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
     <h1 class="cond">L’Ain avec<span class="pk">Glucksmann</span></h1>
-    <div class="cond tags"><span class="box m">3ème circonscription</span><span class="box w">de l’Ain</span></div>
-    <p class="intro">Pays de Gex et Pays bellegardien : militants et sympathisants, encartés ou non, on se mobilise ensemble pour Raphaël Glucksmann.</p>
+    <div class="cond tags"><span class="box m">Les 5 circonscriptions</span><span class="box w">de l’Ain</span></div>
+    <p class="intro">Du Pays de Gex à la Bresse, du Bugey à la Dombes : militants et sympathisants, encartés ou non, on se mobilise ensemble pour Raphaël Glucksmann.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="links">
     <a class="btn main" href="{WHATSAPP}" target="_blank" rel="noopener">
-      <span><span class="lbl">Rejoindre le groupe WhatsApp</span><span class="sub">Les rendez-vous et les nouvelles du comité de soutien</span></span><span class="arr">→</span>
+      <span><span class="lbl">Rejoindre le groupe WhatsApp</span><span class="sub">Les rendez-vous et les nouvelles de la campagne</span></span><span class="arr">→</span>
     </a>
     <a class="btn" href="{FORM}" target="_blank" rel="noopener">
       <span><span class="lbl">Je veux m’engager</span><span class="sub">Tracter, boîter, coller, accueillir un café débat : dites-nous comment aider</span></span><span class="arr">→</span>
@@ -170,7 +170,7 @@ html = f"""<!DOCTYPE html>
 </main>
 
 <footer class="wrap">
-  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+  <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
 {agenda_js(limite=ACCUEIL_MAX)}
 </body>
@@ -178,18 +178,18 @@ html = f"""<!DOCTYPE html>
 """
 # --- Page « Agenda » : tous les rendez-vous à venir, rangés par mois
 _head = html[:html.index("<header>")]
-_head = _head.replace(html[html.index("<title>"):html.index("</title>") + 8], "<title>Agenda · L’Ain avec Glucksmann · 3e circonscription de l’Ain</title>")
-_head = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="Agenda complet du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain : tous les rendez-vous à venir rangés par mois, inscription, ajout à son agenda, abonnement et proposition d’une action.">', _head)
-_head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Tous les rendez-vous du comité de soutien à Raphaël Glucksmann dans la 3e circonscription de l’Ain.">', _head)
+_head = _head.replace(html[html.index("<title>"):html.index("</title>") + 8], "<title>Agenda · L’Ain avec Glucksmann</title>")
+_head = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="Agenda complet des comités de soutien à Raphaël Glucksmann dans l’Ain : tous les rendez-vous à venir rangés par mois, inscription, ajout à son agenda, abonnement et proposition d’une action.">', _head)
+_head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Tous les rendez-vous des comités de soutien à Raphaël Glucksmann dans l’Ain.">', _head)
 _head = _head.replace("</style>", "  .back {{ color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; opacity: .9; }}\n</style>".replace("{{", "{").replace("}}", "}"))
 agenda_page = _head + f"""<header>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Accueil du comité</a>
+      <a class="back" href="index.html">← Accueil</a>
       <img class="logo" src="data:image/png;base64,{logo_b64}" alt="Raphaël Glucksmann 2027">
     </div>
     <h1 class="cond"><span class="box w">Agenda</span></h1>
-    <p class="intro">Tous les rendez-vous du comité : inscrivez-vous, ajoutez-les à votre agenda, ou proposez une action près de chez vous.</p>
+    <p class="intro">Tous les rendez-vous des comités de l’Ain : inscrivez-vous, ajoutez-les à votre agenda, ou proposez une action près de chez vous.</p>
   </div>
 </header>
 
@@ -202,7 +202,7 @@ agenda_page = _head + f"""<header>
 </main>
 
 <footer class="wrap">
-  <p>Page du comité de soutien local de la 3e circonscription de l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
+  <p>Page des comités de soutien locaux à Raphaël Glucksmann dans l’Ain. Site officiel de la campagne : <a href="{OFFICIEL}">glucks2027.fr</a>. Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
 </footer>
 {agenda_js(parMois=True)}
 </body>

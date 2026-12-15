@@ -98,7 +98,7 @@ def build(sortie: Path):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comparer les programmes · Glucksmann 2027 · 3e circonscription de l’Ain</title>
+<title>Comparer les programmes · Glucksmann 2027 · L’Ain avec Glucksmann</title>
 <meta name="claude:search" content="Comparatif des programmes de la présidentielle 2027, thème par thème : chiffres locaux, tableau de qui propose quoi, détail sourcé par candidat et lexique. Page bleu nuit et magenta du comité de soutien, façon fiche pédagogique.">
 <meta name="description" content="Les propositions des candidats à la présidentielle 2027, thème par thème, expliquées simplement et sourcées.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
@@ -187,7 +187,7 @@ def build(sortie: Path):
     <section class="methode"><h2>Comment ce comparatif est fait</h2><ul>{methode}</ul></section>
     <div class="cta">Une erreur, une proposition oubliée ? Dites-le-nous, nous corrigeons.<br><a href="tel:+33652615746">Appeler le 06 52 61 57 46</a></div>
   </main>
-  <footer>Comité de soutien à Raphaël Glucksmann, 3e circonscription de l’Ain · <a href="programme.html">Le programme complet</a></footer>
+  <footer>Comités de soutien à Raphaël Glucksmann dans l’Ain · <a href="programme.html">Le programme complet</a></footer>
 </div>
 <script>
 {{
