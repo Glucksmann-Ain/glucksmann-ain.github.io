@@ -1,0 +1,34 @@
+# Formulaires du site : champs validés
+
+Chaque formulaire est validé champ par champ par Aurélien avant d'être créé. Ils sont créés dans son Google Drive
+(dossier « Terrain »), sans connexion Google exigée des répondants. Les classeurs de réponses ont une colonne
+« Statut » ajoutée à la main : seules les lignes au statut « publié » apparaissent sur le site, après validation
+par Aurélien ou Martin.
+
+## « Proposer une action » (champs validés le 15 décembre 2026, formulaire à créer)
+
+Texte d'introduction : « Propose une action près de chez toi. Elle apparaîtra sur le site après validation par
+Martin ou Aurélien, en général dans les jours qui suivent : elle ne s'affiche pas immédiatement. »
+Message de confirmation : « Merci ! Ta proposition est bien arrivée. Martin ou Aurélien la relisent avant de la
+publier sur le site : elle n'apparaîtra pas tout de suite. »
+
+1. Type d'action : tractage, porte-à-porte, réunion publique, « Au coin du feu », autre
+2. Titre court
+3. Date
+4. Heure de début
+5. Heure de fin
+6. Commune
+7. Lieu précis (consigne : jamais d'adresse personnelle, écrire « adresse sur demande »)
+8. Circonscription : 1re, 2e, 3e, 4e, 5e, je ne sais pas
+9. Description (facultatif)
+10. Prénom (affiché sur le site)
+11. Nom (non publié)
+12. Téléphone (non publié, pour recontacter la personne)
+13. Consentement sur l'usage des données
+
+Les intitulés doivent commencer comme les colonnes lues par `build_agenda.py` et `agenda.js`
+(type, titre, date, heure de début, heure de fin, commune, lieu, circonscription, description, prénom).
+Après création : mettre le lien dans `PROPOSER`, créer l'onglet « Publié » (lignes au statut « publié », sans nom
+ni téléphone), le publier sur le web en CSV et mettre ce lien dans `PROPOSITIONS_CSV`.
+
+## « Proposer un billet pour le carnet de campagne » (champs à valider)
