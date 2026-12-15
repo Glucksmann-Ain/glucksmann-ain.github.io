@@ -1,7 +1,7 @@
 # Formulaires du site : champs validés
 
 Chaque formulaire est validé champ par champ par Aurélien avant d'être créé. Ils sont créés dans son Google Drive
-(dossier « Terrain »), sans connexion Google exigée des répondants. Les classeurs de réponses ont une colonne
+(dossier « Site L'Ain avec Glucksmann », partagé avec Martin, dans « Terrain »), sans connexion Google exigée des répondants. Les classeurs de réponses ont une colonne
 « Statut » ajoutée à la main : seules les lignes au statut « publié » apparaissent sur le site, après validation
 par Aurélien ou Martin.
 
