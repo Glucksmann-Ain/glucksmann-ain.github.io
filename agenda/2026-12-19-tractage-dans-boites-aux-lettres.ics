@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tractage dans boîtes aux lettres
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2026-12-19-tractage-dans-boites-aux-lettres@glucksmann-ain.github.io
+DTSTAMP:20261219T075935Z
+DTSTART:20261219T090000Z
+DTEND:20261219T110000Z
+SUMMARY:Tractage dans boîtes aux lettres
+LOCATION:Secteur Mas Riller\, Miribel - secteur du Mas Riller
+DESCRIPTION:10h à 12h · Secteur Mas Riller\, Miribel - secteur du Mas Ril
+ ler · avec Laetitia\nComités de soutien Glucksmann 2027 de l’Ain : htt
+ ps://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR

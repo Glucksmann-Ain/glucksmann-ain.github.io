@@ -6,8 +6,20 @@ METHOD:PUBLISH
 X-WR-CALNAME:Comité Glucksmann 2027 · Ain
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
+UID:2026-12-19-tractage-dans-boites-aux-lettres@glucksmann-ain.github.io
+DTSTAMP:20261219T075935Z
+DTSTART:20261219T090000Z
+DTEND:20261219T110000Z
+SUMMARY:Tractage dans boîtes aux lettres
+LOCATION:Secteur Mas Riller\, Miribel - secteur du Mas Riller
+DESCRIPTION:10h à 12h · Secteur Mas Riller\, Miribel - secteur du Mas Ril
+ ler · avec Laetitia\nComités de soutien Glucksmann 2027 de l’Ain : htt
+ ps://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-19-tractage-gex@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART:20261219T093000Z
 DTEND:20261219T113000Z
 SUMMARY:Tractage au marché de Gex
@@ -18,7 +30,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-tractage-thoiry@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART:20261220T093000Z
 DTEND:20261220T113000Z
 SUMMARY:Tractage au marché de Thoiry
@@ -29,7 +41,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-07-meeting-annemasse@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART:20270107T180000Z
 DTEND:20270107T200000Z
 SUMMARY:Meeting de campagne à Annemasse
@@ -43,7 +55,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-au-coin-du-feu-ia@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART:20270113T183000Z
 DTEND:20270113T210000Z
 SUMMARY:Au coin du feu : l’IA\, faut-il lutter contre ou faire avec ?
@@ -55,7 +67,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-14-reunion-campagne@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART:20270114T180000Z
 DTEND:20270114T203000Z
 SUMMARY:Réunion de campagne
@@ -67,7 +79,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
-DTSTAMP:20261215T162912Z
+DTSTAMP:20261219T075935Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Grand meeting populaire à Toulouse
