@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tractage au marché de Belley
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2026-12-26-tractage-belley@glucksmann-ain.github.io
+DTSTAMP:20261220T171059Z
+DTSTART:20261226T093000Z
+DTEND:20261226T113000Z
+SUMMARY:Tractage au marché de Belley
+LOCATION:Marché de Belley\, 01300 Belley
+DESCRIPTION:10h30 à 12h30 · Marché de Belley · avec Claude\nComités de
+  soutien Glucksmann 2027 de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR

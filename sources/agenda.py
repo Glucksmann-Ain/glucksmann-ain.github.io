@@ -24,6 +24,14 @@ EVENEMENTS = [
         "inscription": True,
     },
     {
+        "id": "2026-12-26-tractage-belley",
+        "titre": "Tractage au marché de Belley",
+        "debut": "2026-12-26T10:30", "fin": "2026-12-26T12:30",
+        "lieu": "Marché de Belley, 01300 Belley",
+        "detail": "10h30 à 12h30 · Marché de Belley · avec Claude",
+        "inscription": True,
+    },
+    {
         "id": "2027-01-07-meeting-annemasse",
         "titre": "Meeting de campagne à Annemasse",
         "debut": "2027-01-07T19:00", "fin": "2027-01-07T21:00",
