@@ -32,6 +32,22 @@ EVENEMENTS = [
         "inscription": True,
     },
     {
+        "id": "2027-01-09-tractage-ferney-voltaire",
+        "titre": "Tractage au marché de Ferney-Voltaire",
+        "debut": "2027-01-09T10:30", "fin": "2027-01-09T12:30",
+        "lieu": "Marché de Ferney-Voltaire, 01210 Ferney-Voltaire",
+        "detail": "10h30 à 12h30 · Marché de Ferney-Voltaire · avec Sylvie · appel à volontaires pour former des équipes de 3 à 4 personnes",
+        "inscription": True,
+    },
+    {
+        "id": "2027-01-10-tractage-divonne",
+        "titre": "Tractage au marché de Divonne-les-Bains",
+        "debut": "2027-01-10T10:30", "fin": "2027-01-10T12:30",
+        "lieu": "Marché de Divonne-les-Bains, 01220 Divonne-les-Bains",
+        "detail": "10h30 à 12h30 · Marché de Divonne-les-Bains · avec Sylvie · appel à volontaires pour former des équipes de 3 à 4 personnes",
+        "inscription": True,
+    },
+    {
         "id": "2027-01-13-au-coin-du-feu-ia",
         "titre": "Au coin du feu : l’IA, faut-il lutter contre ou faire avec ?",
         "debut": "2027-01-13T19:30", "fin": "2027-01-13T22:00",

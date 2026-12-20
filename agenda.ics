@@ -7,7 +7,7 @@ X-WR-CALNAME:Comité Glucksmann 2027 · Ain
 X-WR-TIMEZONE:Europe/Paris
 BEGIN:VEVENT
 UID:2026-12-19-tractage-dans-boites-aux-lettres@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20261219T090000Z
 DTEND:20261219T110000Z
 SUMMARY:Tractage dans boîtes aux lettres
@@ -19,7 +19,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-tractage-gex@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20261219T093000Z
 DTEND:20261219T113000Z
 SUMMARY:Tractage au marché de Gex
@@ -30,7 +30,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-tractage-thoiry@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20261220T093000Z
 DTEND:20261220T113000Z
 SUMMARY:Tractage au marché de Thoiry
@@ -41,7 +41,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-07-meeting-annemasse@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20270107T180000Z
 DTEND:20270107T200000Z
 SUMMARY:Meeting de campagne à Annemasse
@@ -54,8 +54,33 @@ DESCRIPTION:19h · Espace Martin Luther King\, Annemasse · avec Pierre Jou
 URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-09-tractage-ferney-voltaire@glucksmann-ain.github.io
+DTSTAMP:20261220T170904Z
+DTSTART:20270109T093000Z
+DTEND:20270109T113000Z
+SUMMARY:Tractage au marché de Ferney-Voltaire
+LOCATION:Marché de Ferney-Voltaire\, 01210 Ferney-Voltaire
+DESCRIPTION:10h30 à 12h30 · Marché de Ferney-Voltaire · avec Sylvie · 
+ appel à volontaires pour former des équipes de 3 à 4 personnes\nComité
+ s de soutien Glucksmann 2027 de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-tractage-divonne@glucksmann-ain.github.io
+DTSTAMP:20261220T170904Z
+DTSTART:20270110T093000Z
+DTEND:20270110T113000Z
+SUMMARY:Tractage au marché de Divonne-les-Bains
+LOCATION:Marché de Divonne-les-Bains\, 01220 Divonne-les-Bains
+DESCRIPTION:10h30 à 12h30 · Marché de Divonne-les-Bains · avec Sylvie 
+ · appel à volontaires pour former des équipes de 3 à 4 personnes\nComi
+ tés de soutien Glucksmann 2027 de l’Ain : https://glucksmann-ain.github
+ .io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-13-au-coin-du-feu-ia@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20270113T183000Z
 DTEND:20270113T210000Z
 SUMMARY:Au coin du feu : l’IA\, faut-il lutter contre ou faire avec ?
@@ -67,7 +92,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-14-reunion-campagne@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART:20270114T180000Z
 DTEND:20270114T203000Z
 SUMMARY:Réunion de campagne
@@ -79,7 +104,7 @@ URL:https://glucksmann-ain.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31-meeting-toulouse@glucksmann-ain.github.io
-DTSTAMP:20261219T075935Z
+DTSTAMP:20261220T170904Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Grand meeting populaire à Toulouse

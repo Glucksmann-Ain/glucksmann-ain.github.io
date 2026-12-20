@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tractage au marché de Ferney-Voltaire
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2027-01-09-tractage-ferney-voltaire@glucksmann-ain.github.io
+DTSTAMP:20261220T170904Z
+DTSTART:20270109T093000Z
+DTEND:20270109T113000Z
+SUMMARY:Tractage au marché de Ferney-Voltaire
+LOCATION:Marché de Ferney-Voltaire\, 01210 Ferney-Voltaire
+DESCRIPTION:10h30 à 12h30 · Marché de Ferney-Voltaire · avec Sylvie · 
+ appel à volontaires pour former des équipes de 3 à 4 personnes\nComité
+ s de soutien Glucksmann 2027 de l’Ain : https://glucksmann-ain.github.io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR

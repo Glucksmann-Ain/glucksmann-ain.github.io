@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite Glucksmann 2027 Ain//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tractage au marché de Divonne-les-Bains
+X-WR-TIMEZONE:Europe/Paris
+BEGIN:VEVENT
+UID:2027-01-10-tractage-divonne@glucksmann-ain.github.io
+DTSTAMP:20261220T170904Z
+DTSTART:20270110T093000Z
+DTEND:20270110T113000Z
+SUMMARY:Tractage au marché de Divonne-les-Bains
+LOCATION:Marché de Divonne-les-Bains\, 01220 Divonne-les-Bains
+DESCRIPTION:10h30 à 12h30 · Marché de Divonne-les-Bains · avec Sylvie 
+ · appel à volontaires pour former des équipes de 3 à 4 personnes\nComi
+ tés de soutien Glucksmann 2027 de l’Ain : https://glucksmann-ain.github
+ .io
+URL:https://glucksmann-ain.github.io/
+END:VEVENT
+END:VCALENDAR
